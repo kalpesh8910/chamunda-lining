@@ -25,16 +25,16 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 <div id="inst" role="dialog" aria-labelledby="ittl" hidden><img src="icon-192.png" alt=""><p><b id="ittl">શ્રી ચામુંડા લાઇનિંગ વર્ક્સ</b><span id="ihint">ફોનમાં એપ ઇન્સ્ટોલ કરો, પછી એક ટચમાં ખૂલશે.</span></p><div><button id="ilater">Not now</button><button class="go" id="igo">Install App</button></div></div>
 <style>
 header{background:var(--wine);color:#fff;border-bottom:2px solid var(--gold)}#v-bills #hero{margin-top:-2px}.tag{color:#b9c4d8;font-size:13px;line-height:1.3}header .row{padding-block:6px 10px}.jay{display:flex;justify-content:space-between;gap:12px;color:#f5a83a;font-weight:700;font-size:16px;line-height:1.4;padding-top:8px}.top .jay{padding:0 0 4px}header h1{font-size:22px;line-height:1.2}header button{background:#ffffff24;color:#fff;display:grid;place-items:center;width:44px;padding:0;border-radius:50%;border:1.5px solid var(--gold)}
-#hero{background:var(--wine);color:#fff;padding-bottom:44px}#hero svg{display:block;width:100%;max-width:430px;margin:auto}
-#sw{display:flex;gap:10px;overflow-x:auto;padding:12px 4px 6px;justify-content:safe center;scrollbar-width:none}#sw button{flex:none;width:44px;height:44px;padding:0;border-radius:50%;border:3px solid #ffffff55;background-size:cover;background-position:center}#sw button[aria-pressed=true]{border-color:var(--gold)}
-#swn{text-align:center;min-height:24px}
+#hero{background:var(--wine);color:#fff;padding-bottom:44px}#sl svg{display:block;width:100%;max-width:430px;margin:auto}
+#sl{position:relative;max-width:620px;margin:6px auto 0;aspect-ratio:2;overflow:hidden;border-radius:16px;touch-action:pan-y}#sl.ph{aspect-ratio:16/10;border:2px solid var(--gold);background:#0b1730}#sl>*{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s}#sl>.on{opacity:1}#sl img{object-fit:cover}#sl>div{display:grid;place-items:center}
+#slb{display:flex;align-items:center;max-width:620px;margin:8px auto 0;gap:4px}#dots{flex:1;display:flex}#dots button{background:none;padding:0;width:30px;min-height:44px;display:grid;place-items:center}#dots button::before{content:'';width:10px;height:10px;border-radius:5px;background:#ffffff66;transition:width .3s}#dots button[aria-current]::before{width:22px;background:var(--gold)}#chg{flex:none;white-space:nowrap;background:#ffffff1f;color:#fff;border:1.5px solid var(--gold);display:flex;gap:6px;align-items:center;font-size:15px;padding-inline:12px}
 #fig{display:grid;grid-template-columns:1fr 1fr;margin-top:-30px;background:var(--sur);border-radius:16px;box-shadow:var(--sh);padding:14px 0}#fig p{padding-inline:16px;font-size:14px;color:var(--soft)}#fig p+p{border-left:1px solid var(--line)}#fig b{display:block;font-size:26px;color:var(--ink);line-height:1.2;overflow-wrap:anywhere}
 </style>
 <header><div class="wrap"><p class="jay"><span>જય નાગનેશ્વરી માઁ</span><span>જય ગિરનારી</span></p></div><div class="wrap row"><img id="logo" alt="" width="48" height="48"><div class="grow"><h1 id="shopn">શ્રી ચામુંડા લાઇનિંગ વર્ક્સ</h1><p class="tag">Premium Furniture &amp; Sofa Specialists</p></div><button data-a="shop" aria-label="દુકાનની વિગત"><svg class="i" viewBox="0 0 24 24"><path d="M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-6h4v6"/></svg></button></div></header>
 <p id="note" class="wrap soft" role="status" style="padding-block:10px">ડેટા લોડ થાય છે…</p>
 <main>
 <section id="v-bills">
-<div id="hero"><div class="wrap"><div id="sofa"></div><div id="sw"></div><p id="swn"></p></div></div>
+<div id="hero"><div class="wrap"><div id="sl"></div><div id="slb"><div id="dots"></div><button id="chg" data-a="slides"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v13H3zM3 16l5-5 4 4 3-3 6 5M16 10h.01"/></svg>ફોટા બદલો</button></div></div></div>
 <div class="wrap"><div id="fig"></div>
 <div class="row bar"><h2 class="grow">બિલ</h2><button class="go" data-a="newbill"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>નવું બિલ</button></div>
 <input id="q-bills" class="q" type="search" placeholder="નામ, મોબાઇલ કે બિલ નંબર શોધો" aria-label="બિલ શોધો">
@@ -70,6 +70,7 @@ label{display:grid;gap:4px;font-weight:500;align-content:start}label input,label
 canvas{width:100%;height:auto;display:block;border-radius:12px;box-shadow:var(--sh)}.box{background:var(--sur);border-radius:14px;box-shadow:var(--sh);padding:14px;display:grid;gap:8px}.add{border:1.5px dashed var(--act);background:none;color:var(--act)}
 #toast{position:fixed;inset:auto 16px 96px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;border:0}
 input[type=file]{padding:11px}
+.sh{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;display:block;background:var(--card)}.pickf{position:relative;display:flex;gap:8px;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:10px;background:var(--card);font-weight:600;cursor:pointer;overflow:hidden}.pickf input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.pickf.add{background:none;min-height:56px}.pickf:focus-within{outline:3px solid var(--gold)}
 .lb{display:block;font-weight:500;margin-bottom:4px}.seg{display:flex;gap:8px;flex-wrap:wrap}.seg button{flex:1;border:1px solid #aab3c5;background:var(--sur);padding-inline:8px}.line .seg button[aria-pressed=true]{background:var(--act);color:var(--on);border-color:var(--act)}.kap{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}.kap button{display:flex;gap:6px;align-items:center;min-height:48px;padding-inline:12px}.calc{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end}.calc>b{font-size:22px;line-height:48px}.ltot{font-size:18px}
 .mini{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:10px}.bx{background:var(--sur);box-shadow:var(--sh);border-radius:14px;padding:10px 14px}.bx b{display:block;font-size:24px;line-height:1.25;overflow-wrap:anywhere}.bx.all{background:var(--wine);color:#fff}
 #pr{display:none}ol{margin:0;padding-left:22px}
@@ -95,7 +96,7 @@ const nameOf=l=>!l.cat?l.item:l.cat==='અન્ય'?l.desc:l.cat+(l.desc?' - '+
 /* what the item is made of, as printed on the bill */
 const specs=l=>[l.mat||l.fabric?'કાપડ: '+(l.mat?[l.mat.name,l.mat.type,l.mat.code].filter(Boolean).join(' · '):l.fabric):'',[l.foam?'ફોમ: '+l.foam:'',l.frame?'ફ્રેમ '+l.frame:''].filter(Boolean).join(' · ')].filter(Boolean);
 const D={customers:[],samples:[],bills:[],settings:[]},ready={};
-let db=null,assets=null,dl=null,desk=null,loaded=false,tab='bills',bfil='બધા',sfil='બધા',per='આ મહિનો',tint=null,ed=null,view=null,dirty=false,busy=false;
+let db=null,assets=null,dl=null,desk=null,loaded=false,tab='bills',bfil='બધા',sfil='બધા',per='આ મહિનો',ed=null,view=null,dirty=false,busy=false;
 const get=(c,id)=>D[c].find(x=>x.id===id),shop=()=>get('settings','shop')||{};
 
 /* ---- material pictures: a real photo if there is one, otherwise a drawn swatch ---- */
@@ -116,6 +117,7 @@ function swatch(type,color){
     const i=(Y*N+X)*4;for(let q=0;q<3;q++)px[i+q]=Math.max(0,Math.min(255,rgb[q]*k+(k>1?(k-1)*60:0)));px[i+3]=255}
   x.putImageData(im,0,0);return cache[key]=cv.toDataURL('image/png');
 }
+const PH=photoUrl;
 const pic=s=>s?.photos?.[0]?photoUrl(s.photos[0]):swatch(s?.type,s?.color);
 let pn=0;
 function sofa(url,wall){const p='p'+(++pn);return `<svg viewBox="0 0 600 270" role="img" aria-label="સોફા પર મટીરિયલનો દેખાવ"><defs><pattern id="${p}" width="120" height="120" patternUnits="userSpaceOnUse"><image href="${e(url)}" width="120" height="120" preserveAspectRatio="xMidYMid slice"/></pattern><linearGradient id="${p}g" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient></defs>
@@ -153,18 +155,27 @@ const chips=(a,v,k)=>a.map(x=>`<button data-chip="${k}" data-v="${e(x)}" aria-pr
 const empty=t=>`<p class="empty">${loaded?t:'લોડ થાય છે…'}</p>`;
 const thumb=m=>m?`<img class="th" alt="" src="${e(pic(m))}">`:`<span class="th no">${I(IC.sofa)}</span>`;
 const billRow=b=>{const s=sum(b);return `<button class="item" data-a="bill" data-id="${e(b.id)}">${thumb(b.lines[0]?.mat)}<span class="grow" style="flex:1"><b>${e(b.cust.name)}</b><span class="soft">બિલ ${e(b.no)} · ${e(dt(b.date))}<br>${e(b.lines.map(l=>l.item).join(', '))}</span></span><span class="amt"><b>${rs(s.total)}</b><span class="pill ${s.due>0?'due':'ok'}">${s.due>0?'બાકી '+rs(s.due):'ચૂકવેલ'}</span></span></button>`};
+/* Home pictures: the shop's own photos (up to 5), or drawn sofas until some are added. They fade from one to the next. */
+const MAXS=5,slides=()=>({photos:[],sec:4,...get('settings','slides')});
+let at=0,slT=null;
 function drawSofa(){
-  const s=get('samples',tint)||D.samples.find(x=>x.type!=='લાકડું'&&x.type!=='ફોમ');
-  $('sofa').innerHTML=sofa(s?pic(s):swatch('વેલ્વેટ','#d2a33c'),true);
-  $('sw').innerHTML=D.samples.filter(x=>x.type!=='લાકડું'&&x.type!=='ફોમ').slice(0,20).map(x=>`<button data-a="tint" data-id="${e(x.id)}" aria-pressed="${x===s}" aria-label="${e(x.name)}" style="background-image:url('${e(pic(x))}')"></button>`).join('');
-  $('swn').textContent=s?s.name+' · '+s.type:'';
+  const c=slides().photos.slice(0,MAXS),q=D.samples.filter(x=>x.type!=='લાકડું'&&x.type!=='ફોમ').slice(0,MAXS);
+  $('sl').className=c.length?'ph':'';
+  const h=c.length?c.map((p,i)=>`<img alt="હોમ ફોટો ${i+1}" src="${e(PH(p))}">`):(q.length>1?q.map(pic):[['વેલ્વેટ','#d2a33c'],['લેધર','#a65f2e'],['વેલ્વેટ','#12646f'],['લિનન','#a9a39b'],['વેલ્વેટ','#8a2f4a']].map(x=>swatch(...x))).map(u=>`<div>${sofa(u,true)}</div>`);
+  $('sl').innerHTML=h.join('');$('dots').innerHTML=h.length>1?h.map((x,i)=>`<button data-a="slide" data-i="${i}" aria-label="ફોટો ${i+1}"></button>`).join(''):'';
+  go(Math.min(at,h.length-1));
+}
+function go(i){
+  const k=[...$('sl').children],d=[...$('dots').children];if(!k.length)return;at=(i+k.length)%k.length;
+  k.forEach((x,n)=>{x.classList.toggle('on',n===at);x.setAttribute('aria-hidden',n!==at)});d.forEach((x,n)=>n===at?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current'));
+  clearInterval(slT);if(k.length>1)slT=setInterval(()=>{if(!document.hidden&&tab==='bills'&&!$('sheet').open)go(at+1)},Math.max(2,+slides().sec||4)*1000);
 }
 let heroKey='';
 function render(){
   $('shopn').textContent=shop().name||'શ્રી ચામુંડા લાઇનિંગ વર્ક્સ';
   for(const t of['bills','customers','samples','dash']){$('v-'+t).hidden=t!==tab}
   document.querySelectorAll('[data-tab]').forEach(b=>b.dataset.tab===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
-  const hk=JSON.stringify([D.samples,tint]);if(hk!==heroKey){heroKey=hk;drawSofa()}
+  const hk=JSON.stringify([D.samples,get('settings','slides')]);if(hk!==heroKey){heroKey=hk;drawSofa()}
   const m=today().slice(0,7);let due=0,sale=0;D.bills.forEach(b=>{const s=sum(b);due+=Math.max(0,s.due);if(String(b.date).startsWith(m))sale+=s.total});
   $('fig').innerHTML=`<p><b style="color:var(--due)">${rs(due)}</b>કુલ બાકી રકમ</p><p><b>${rs(sale)}</b>આ મહિનાનું વેચાણ</p>`;
   $('bf').innerHTML=chips(['બધા','બાકી','પૂરું ચૂકવેલ'],bfil,'b');$('sf').innerHTML=chips(['બધા',...TYPES.filter(t=>D.samples.some(s=>s.type===t))],sfil,'s');
@@ -234,6 +245,10 @@ function form(){
   const d=ed.d,n=!ed.id;
   if(ed.k==='cust')open_(top_(n?'નવો ગ્રાહક':'ગ્રાહક સુધારો')+`<div class="body">${f('name','ગ્રાહકનું નામ *','maxlength="80"')}${f('mobile','મોબાઇલ નંબર','inputmode="tel" maxlength="14"')}${f('village','ગામ / શહેર','maxlength="60"')}<label>સરનામું<textarea id="f-address" data-f="address" rows="2" maxlength="200">${e(d.address)}</textarea></label>${f('note','નોંધ','maxlength="200"')}${saveBar}</div>`);
   if(ed.k==='shop')open_(top_('દુકાનની વિગત')+`<div class="body"><p class="soft">આ વિગત દરેક બિલ પર છપાશે.</p>${f('name','દુકાનનું નામ *','maxlength="60"')}${f('owner','માલિકનું નામ','maxlength="60"')}${f('mobile','મોબાઇલ નંબર','inputmode="tel" maxlength="40"')}${f('address','સરનામું','maxlength="160"')}${f('gstin','GST નંબર (હોય તો)','maxlength="15"')}<label>બિલ નીચેની શરત / નોંધ<textarea id="f-terms" data-f="terms" rows="2" maxlength="250">${e(d.terms)}</textarea></label><button class="bad" data-a="logout">સાઇન આઉટ</button>${saveBar}</div>`);
+  if(ed.k==='slides')open_(top_('હોમ પેજના ફોટા')+`<div class="body"><p class="soft">વધુમાં વધુ ${MAXS} ફોટા. આ જ ક્રમમાં એક પછી એક બદલાશે. ફોટો ન હોય તો દોરેલો સોફા દેખાશે.</p>
+    ${d.photos.map((p,i)=>`<div class="box"><img class="sh" alt="ફોટો ${i+1}" src="${e(PH(p))}"><div class="row"><b class="grow">ફોટો ${i+1}</b><label class="pickf">બદલો<input type="file" id="rep-${i}" data-rep="${i}" accept="image/*"></label><button class="bad" data-a="rmphoto" data-i="${i}">કાઢો</button></div></div>`).join('')}
+    ${d.photos.length<MAXS?`<label class="pickf add">${I(IC.plus)}ફોટો ઉમેરો (${d.photos.length}/${MAXS})<input type="file" id="file" accept="image/*" multiple></label>`:''}<p class="soft" id="up" role="status"></p>
+    <label>કેટલી સેકન્ડે ફોટો બદલાય<select id="f-sec" data-f="sec">${['3','4','5','8','10'].map(x=>`<option value="${x}" ${x===d.sec?'selected':''}>${x} સેકન્ડ</option>`).join('')}</select></label>${saveBar}</div>`);
   if(ed.k==='samp')open_(top_(n?'નવું સેમ્પલ':'સેમ્પલ સુધારો')+`<div class="body"><div class="photos">${d.photos.map((p,i)=>`<figure><img alt="ફોટો ${i+1}" src="${e(photoUrl(p))}"><button data-a="rmphoto" data-i="${i}">ફોટો કાઢો</button></figure>`).join('')}</div>
     ${d.photos.length<5?`<label>મટીરિયલના ફોટા (વધુમાં વધુ 5)<input type="file" id="file" accept="image/*" multiple></label>`:''}<p class="soft" id="up" role="status"></p>
     ${f('name','મટીરિયલનું નામ *','maxlength="80"')}<div class="two"><label>પ્રકાર<select id="f-type" data-f="type">${opt(TYPES,d.type)}</select></label>${f('code','કોડ','maxlength="30"')}</div><div class="two">${f('colorName','રંગનું નામ','maxlength="30"')}<label>રંગ (ફોટો ન હોય ત્યારે)<input type="color" id="f-color" data-f="color" value="${e(d.color)}" style="padding:4px"></label></div><div class="two">${f('rate','ભાવ (₹)','inputmode="decimal"')}<label>એકમ<select id="f-unit" data-f="unit">${opt(['મીટર','ફૂટ','નંગ','શીટ'],d.unit)}</select></label></div>${f('note','નોંધ','maxlength="200"')}${saveBar}</div>`);
@@ -277,6 +292,7 @@ async function save(){
   if(busy||!ed)return;const d=ed.d,id=ed.id||uid();let er='',c,o,nc=null;
   if(ed.k==='cust'){o={name:d.name.trim(),mobile:mob(d.mobile),village:d.village.trim(),address:d.address.trim(),note:d.note.trim()};c='customers';er=custCheck(o.name,o.mobile,ed.id)}
   if(ed.k==='shop'){o={...d,name:d.name.trim()};c='settings';if(!o.name)er='દુકાનનું નામ લખો.'}
+  if(ed.k==='slides'){c='settings';o={photos:d.photos.slice(0,MAXS),sec:+d.sec||4};at=0}
   if(ed.k==='samp'){const r=num(d.rate);c='samples';o={...d,name:d.name.trim(),rate:r};if(!o.name)er='મટીરિયલનું નામ લખો.';else if(isNaN(r))er='ભાવ આંકડામાં લખો.'}
   if(ed.k==='bill'){c='bills';const s=sum(live(d));
     if(!d.custId)er='ગ્રાહક પસંદ કરો.';
@@ -294,7 +310,7 @@ async function save(){
     if(nc){await put('customers',...nc);d.custId=nc[0]}
     for(let k=0;;k++)try{await put(c,id,o);break}catch(x){if(x?.code!=='dup'||c!=='bills'||ed.id||k>20)throw x;o.no++}
     if(c==='bills'&&!ed.id)await put('settings','counter',{last:o.no}).catch(()=>{});
-    if(ed.k==='samp')drop((ed.orig||[]).concat(ed.added).filter(p=>!o.photos.includes(p)&&!usedPhoto(p)));
+    if(ed.k==='samp'||ed.k==='slides')drop((ed.orig||[]).concat(ed.added).filter(p=>!o.photos.includes(p)&&!usedPhoto(p)));
     const k=ed.k,back=ed.back;ed=null;dirty=false;busy=false;toast('સેવ થઈ ગયું');
     if(k==='bill'){view={k:'bill',id,from:back?.k==='cust'?back:null};show()}else if(back){view=back;show()}else{shut();render()}
   }catch(x){busy=false;if($('err'))$('err').textContent=fail(x)}
@@ -303,10 +319,10 @@ async function remove(c,id,q,ph=[]){if(!await ask(q,'હા, કાઢી ના
 
 /* ---- photo upload ---- */
 async function shrink(file){const u=URL.createObjectURL(file);try{const i=new Image();i.src=u;await i.decode();const k=Math.min(1,1400/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,i.naturalWidth*k);c.height=Math.max(1,i.naturalHeight*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,'image/jpeg',.84))}finally{URL.revokeObjectURL(u)}}
-async function upload(files){
+async function upload(files,at_){
   if(!assets){$('up').textContent='ફોટો હમણાં ચઢી શકતો નથી. પેજ ફરી ખોલો.';return}
   const me=ed;busy=true;let bad='';
-  for(const x of[...files].slice(0,5-me.d.photos.length)){$('up').textContent='ફોટો ચઢે છે…';try{const a=await assets.upload(await shrink(x));me.d.photos.push(a.id);me.added.push(a.id);dirty=true}catch(y){bad=y?.code==='quota_or_state'?'ફોટાની જગ્યા ભરાઈ ગઈ છે.':'એક ફોટો ન ચઢ્યો. JPG કે PNG ફોટો પસંદ કરીને ફરી પ્રયત્ન કરો.'}}
+  for(const x of[...files].slice(0,at_>=0?1:5-me.d.photos.length)){$('up').textContent='ફોટો ચઢે છે…';try{const a=await assets.upload(await shrink(x));if(at_>=0)me.d.photos[at_]=a.id;else me.d.photos.push(a.id);me.added.push(a.id);dirty=true}catch(y){bad=y?.code==='quota_or_state'?'ફોટાની જગ્યા ભરાઈ ગઈ છે.':'એક ફોટો ન ચઢ્યો. JPG કે PNG ફોટો પસંદ કરીને ફરી પ્રયત્ન કરો.'}}
   busy=false;if(ed===me){form();$('up').textContent=bad}
 }
 
@@ -386,7 +402,7 @@ const A={
   pickmat:b=>{const i=+b.dataset.i;$('pick').dataset.i=i;$('pick').innerHTML=`<div class="top">${JAY}<div class="row"><h2 class="grow">મટીરિયલ પસંદ કરો</h2><button data-a="pclose" aria-label="બંધ કરો">${I(IC.x)}</button></div></div><div class="body">${ed.d.lines[i].mat?'<button data-a="nomat">મટીરિયલ દૂર કરો</button>':''}${D.samples.length?`<div class="grid">${D.samples.map(s=>tile(s,'setmat')).join('')}</div>`:empty('હજુ કોઈ સેમ્પલ નથી. પહેલાં "સેમ્પલ" ટેબમાં ઉમેરો.')}</div>`;$('pick').showModal()},
   pclose:()=>$('pick').close(),nomat:()=>{ed.d.lines[+$('pick').dataset.i].mat=null;dirty=true;$('pick').close();form()},
   setmat:b=>{const s=get('samples',b.dataset.id);if(s)ed.d.lines[+$('pick').dataset.i].fabric='';ed.d.lines[+$('pick').dataset.i].mat={id:s.id,name:s.name,type:s.type,code:s.code||'',color:s.color||'',photos:(s.photos||[]).slice(0,1)};dirty=true;$('pick').close();form()},
-  tint:b=>{const x=$('sw').scrollLeft;tint=b.dataset.id;render();$('sw').scrollLeft=x},
+  slide:b=>go(+b.dataset.i),slides:()=>{const x=slides();edit('slides',{photos:[...x.photos],sec:String(x.sec)},'slides');if(ed)ed.orig=[...x.photos]},
   pay:async()=>{const b=get('bills',view.id),s=sum(b),a=num($('payamt').value);if(!(a>0)||a>s.due){$('perr').textContent=`0 થી વધુ અને ${rs(s.due)} સુધીની રકમ લખો.`;return}if(busy)return;busy=true;try{await put('bills',b.id,{...b,paid:r2(s.got+a)});toast('રકમ જમા થઈ')}catch(x){toast(fail(x))}busy=false;if(view)show()},
   share:()=>shareBill('png'),sharepdf:()=>shareBill('pdf'),logout:async()=>{if(await ask('સાઇન આઉટ કરવું છે?','હા'))signOut()},
   print:printBill,viapdf:async()=>{answer(false);if(await saveFile('pdf'))howTo('')},deskinst:()=>desk.install.request().then(x=>{if(x==='installed')answer(false);else if(x!=='cancelled')toast('ઇન્સ્ટોલ ન થયું.')}).catch(()=>toast('ઇન્સ્ટોલ ન થયું.')),deskopen:()=>desk.install.open?.().catch(()=>toast('એપ ન ખૂલી.')),
@@ -396,7 +412,8 @@ const A={
 document.addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.tab){tab=d.tab;scrollTo(0,0);render()}else if(d.chip){d.chip==='b'?bfil=d.v:d.chip==='p'?per=d.v:sfil=d.v;render()}else if(d.a)A[d.a](b)});
 document.addEventListener('input',v=>{const t=v.target;if(t.classList.contains('q'))return render();if(!ed||!t.dataset.f)return;dirty=true;if($('err'))$('err').textContent='';(t.dataset.l!==undefined?ed.d.lines[+t.dataset.l]:ed.d)[t.dataset.f]=t.value;if(t.dataset.f==='cat'){const l=ed.d.lines[+t.dataset.l];l.unit=catOf(l)[1][0];form()}else if(t.id==='f-gstOn'){if(t.value&&!ed.d.gst)ed.d.gst=D.bills.find(b=>b.gst)?.gst||'';form()}else if(t.id==='f-custId')form();else if(ed.k==='bill')totals()});
-document.addEventListener('change',v=>{if(v.target.id==='file'&&v.target.files.length)upload(v.target.files)});
+document.addEventListener('change',v=>{if(!v.target.files?.length)return;if(v.target.id==='file')upload(v.target.files);else if(v.target.dataset.rep)upload(v.target.files,+v.target.dataset.rep)});
+let sx=null;$('sl').addEventListener('touchstart',v=>{sx=v.touches[0].clientX},{passive:true});$('sl').addEventListener('touchend',v=>{const d=v.changedTouches[0].clientX-sx;if(sx!==null&&Math.abs(d)>40)go(at+(d<0?1:-1));sx=null},{passive:true});
 $('sheet').addEventListener('cancel',v=>{if(v.target===$('sheet')){v.preventDefault();close_()}});
 $('ask').addEventListener('cancel',v=>{v.preventDefault();answer(false)});
 /* keep an unsaved form when the page updates itself */
