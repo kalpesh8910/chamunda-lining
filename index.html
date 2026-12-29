@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="gu"><head><meta charset="utf-8">
+<title>ચામુંડા લાઇનિંગ</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://sxndlbwvpqadmcgwzvvy.supabase.co; connect-src 'self' https://sxndlbwvpqadmcgwzvvy.supabase.co; base-uri 'none'; form-action 'self'"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#6d1231">
+<script src="cloud.js"></script>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Gujarati:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6eef0,#160a0e);--sur:light-dark(#fff,#26131a);--ink:light-dark(#2a0d17,#fbeef0);--soft:light-dark(#735660,#c9a9b2);--line:light-dark(#e8d8dc,#472733);--card:light-dark(#f6eef0,#38202a);--wine:#6d1231;--act:light-dark(#6d1231,#f3b21b);--on:light-dark(#fff,#2a0d17);--gold:#f3b21b;--sh:light-dark(0 1px 3px #6d12311f,0 0 0 1px #472733);--due:light-dark(#b3261e,#ff9d8f);--ok:light-dark(#1b6b3a,#8fdba9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Anek Gujarati","Noto Sans Gujarati",system-ui,sans-serif;overflow-x:clip;padding-bottom:88px}
+h1,h2,h3,p{margin:0}h2{font-size:24px;line-height:1.2}h3{font-size:18px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:10px;padding:8px 16px;background:var(--card);cursor:pointer;font-weight:600}
+button.go{background:var(--act);color:var(--on)}button.bad{color:var(--due)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:900px;margin:auto;padding-inline:16px}.row{display:flex;gap:10px;align-items:center}.row>.grow{flex:1}.soft{color:var(--soft);font-size:14px}.due{color:var(--due)}.ok{color:var(--ok)}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style></head><body>
+<style>#login{position:fixed;inset:0;z-index:20;background:var(--wine);color:#fff;display:grid;place-items:center;overflow:auto;padding:24px 16px}#login form{width:min(380px,100%);display:grid;gap:16px}#login svg{width:120px;height:120px;margin:auto}#login h1{text-align:center;font-size:32px;line-height:1.2}#login input{background:#fff;color:#2a0d17;border-color:#fff}#login button{background:var(--gold);color:#2a0d17;min-height:50px}.pw{position:relative;display:grid;gap:4px}#login .pw input{padding-right:56px}#login #leye{position:absolute;right:2px;bottom:2px;width:46px;height:44px;min-height:44px;padding:0;background:none;color:#6d1231;display:grid;place-items:center}#login #leye svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}#leye[aria-pressed=true] .sl{display:none}#login button:disabled{opacity:.6}#lerr{min-height:24px;text-align:center;color:#ffd9d2;font-weight:600}</style>
+<div id="login" hidden><form id="lform"><svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 120 120"><circle cx="60" cy="60" r="59" fill="#f3b21b"/><circle cx="60" cy="60" r="54" fill="#6d1231"/><circle cx="60" cy="60" r="48.5" fill="none" stroke="#f3b21b" stroke-width="1.8" stroke-dasharray="5.5 3.7" stroke-linecap="round"/><g fill="none" stroke="#f3b21b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M60 56V20M46 25c-3 15 4 20 14 20s17-5 14-20"/></g><path d="M60 14l4.5 9h-9zM45 17l5 9-8 1zM75 17l3 10-8-1z" fill="#f3b21b"/><g fill="#fff"><path d="M34 70v-9q0-7 7-7h16.700q1.300 0 1.300 1.300V70zM61 70V55.300q0-1.300 1.300-1.300H79q7 0 7 7v9z"/><path d="M24 70q0-6 5.500-6t5.500 6v3h50v-3q0-6 5.500-6t5.500 6v14q0 3-3 3H27q-3 0-3-3z"/></g><path d="M35 79h50" stroke="#6d1231" stroke-width="1.800" stroke-dasharray="4 2.600"/><path d="M33 87h6l-1.500 7h-3zM81 87h6l-1.500 7h-3z" fill="#f3b21b"/></svg><h1>ચામુંડા લાઇનિંગ</h1><label>ઇમેઇલ<input id="lemail" type="email" autocomplete="username" required></label><div class="pw"><label for="lpass">પાસવર્ડ</label><input id="lpass" type="password" autocomplete="current-password" required><button type="button" id="leye" aria-label="પાસવર્ડ બતાવો" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M4 4l16 16"/></svg></button></div><p id="lerr" role="alert"></p><button id="lbtn">સાઇન ઇન કરો</button></form></div>
+<style>.badge nav{padding-bottom:64px}.badge body{padding-bottom:146px}.badge #toast{bottom:150px}#inst{position:fixed;left:12px;right:12px;bottom:84px;margin:auto;max-width:440px;z-index:30;background:var(--sur);color:var(--ink);border-radius:16px;padding:16px;box-shadow:0 8px 30px #0008;display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center}html.badge #inst{bottom:140px}#inst img{width:56px;height:56px}#inst b{font-size:18px;display:block}#inst div{grid-column:1/-1;display:flex;gap:10px}#inst div button{flex:1;min-height:48px}</style>
+<div id="inst" role="dialog" aria-labelledby="ittl" hidden><img src="icon-192.png" alt=""><p><b id="ittl">ચામુંડા લાઇનિંગ</b><span id="ihint">ફોનમાં એપ ઇન્સ્ટોલ કરો, પછી એક ટચમાં ખૂલશે.</span></p><div><button id="ilater">Not now</button><button class="go" id="igo">Install App</button></div></div>
+<style>
+header{background:var(--wine);color:#fff}header .row{padding-block:10px}header h1{font-size:22px;line-height:1.2}header button{background:#ffffff24;color:#fff;display:grid;place-items:center;width:44px;padding:0;border-radius:50%}
+#hero{background:var(--wine);color:#fff;padding-bottom:44px}#hero svg{display:block;width:100%;max-width:430px;margin:auto}
+#sw{display:flex;gap:10px;overflow-x:auto;padding:12px 4px 6px;justify-content:safe center;scrollbar-width:none}#sw button{flex:none;width:44px;height:44px;padding:0;border-radius:50%;border:3px solid #ffffff55;background-size:cover;background-position:center}#sw button[aria-pressed=true]{border-color:var(--gold)}
+#swn{text-align:center;min-height:24px}
+#fig{display:grid;grid-template-columns:1fr 1fr;margin-top:-30px;background:var(--sur);border-radius:16px;box-shadow:var(--sh);padding:14px 0}#fig p{padding-inline:16px;font-size:14px;color:var(--soft)}#fig p+p{border-left:1px solid var(--line)}#fig b{display:block;font-size:26px;color:var(--ink);line-height:1.2;overflow-wrap:anywhere}
+</style>
+<header><div class="wrap row"><img id="logo" alt="" width="48" height="48"><h1 class="grow" id="shopn">ચામુંડા લાઇનિંગ</h1><button data-a="shop" aria-label="દુકાનની વિગત"><svg class="i" viewBox="0 0 24 24"><path d="M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-6h4v6"/></svg></button></div></header>
+<p id="note" class="wrap soft" role="status" style="padding-block:10px">ડેટા લોડ થાય છે…</p>
+<main>
+<section id="v-bills">
+<div id="hero"><div class="wrap"><div id="sofa"></div><div id="sw"></div><p id="swn"></p></div></div>
+<div class="wrap"><div id="fig"></div>
+<div class="row bar"><h2 class="grow">બિલ</h2><button class="go" data-a="newbill"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>નવું બિલ</button></div>
+<input id="q-bills" class="q" type="search" placeholder="નામ, મોબાઇલ કે બિલ નંબર શોધો" aria-label="બિલ શોધો">
+<div class="chips" id="bf"></div><div id="l-bills"></div><p class="soft" id="saved" hidden>બધો ડેટા ઓનલાઇન સેવ થાય છે. ફોન બદલો તો પણ એ જ ઇમેઇલથી સાઇન ઇન કરતાં મળશે.</p></div></section>
+<section id="v-customers" class="wrap" hidden>
+<div class="row bar"><h2 class="grow">ગ્રાહકો</h2><button class="go" data-a="newcust"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>ગ્રાહક ઉમેરો</button></div>
+<input id="q-customers" class="q" type="search" placeholder="નામ, મોબાઇલ કે ગામ શોધો" aria-label="ગ્રાહક શોધો"><div id="l-customers"></div></section>
+<section id="v-samples" class="wrap" hidden>
+<div class="row bar"><h2 class="grow">મટીરિયલ સેમ્પલ</h2><button class="go" data-a="newsamp"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>સેમ્પલ ઉમેરો</button></div>
+<input id="q-samples" class="q" type="search" placeholder="નામ, કોડ કે રંગ શોધો" aria-label="સેમ્પલ શોધો">
+<div class="chips" id="sf"></div><div id="l-samples"></div></section>
+<section id="v-dash" class="wrap" hidden><div class="bar"><h2>ડેશબોર્ડ</h2></div><div class="chips" id="pf" style="padding-top:0"></div><div id="dash"></div></section>
+</main>
+<style>
+.bar{padding-block:22px 12px}#l-customers{margin-top:14px}.bar .go{display:flex;gap:6px;align-items:center;padding-inline:12px 16px}.q{width:100%}
+input,select,textarea{width:100%;min-height:48px;border:1px solid var(--soft);border-radius:10px;padding:9px 12px;background:var(--sur);font-size:16px}input,select,textarea{border-color:light-dark(#b99ca5,#7d5a66)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-block:12px}.chips{scrollbar-width:none}.chips button{flex:none;font-weight:500;background:var(--sur);border-radius:22px;box-shadow:var(--sh)}.chips button[aria-pressed=true]{background:var(--act);color:var(--on)}
+.item{display:flex;gap:12px;align-items:center;width:100%;text-align:start;background:var(--sur);border-radius:14px;box-shadow:var(--sh);padding:12px;margin-bottom:10px;font-weight:400}.item b{display:block;font-size:17px;overflow-wrap:anywhere}.item .amt{text-align:end;flex:none}#dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;align-items:start}#dash .full{grid-column:1/-1}.hero{background:var(--wine);color:#fff;border-radius:16px;padding:16px}.hero b{display:block;font-size:36px;line-height:1.15}.meter{height:10px;border-radius:5px;background:#ffffff38;margin:14px 0 8px;overflow:hidden}.meter i{display:block;height:100%;background:var(--gold);border-radius:5px}.hero .row{justify-content:space-between;align-items:start}.hero .row b{font-size:20px}.kp{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:8px}.kp b{display:block;font-size:22px;line-height:1.25}.kp span,.hero span{font-size:14px}
+.cols{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;height:190px}.cols div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:13px;white-space:nowrap}.cols i{width:min(100%,34px);background:var(--act);border-radius:4px 4px 0 0;margin-top:4px}.cols span:last-child{border-top:1px solid var(--soft);width:calc(100% + 8px);text-align:center;padding-top:4px;color:var(--soft)}
+.rk{display:grid;grid-template-columns:44px 1fr;gap:4px 12px;align-items:center;padding-block:6px}.rk .th{width:44px;height:44px}.rk p{display:flex;justify-content:space-between;gap:10px}.rk em{display:block;height:8px;border-radius:0 4px 4px 0;background:var(--act);margin-top:4px}.box .item{box-shadow:none;border-radius:0;margin:0;padding:10px 0;border-top:1px solid var(--line)}
+.pill{display:inline-block;margin-top:4px;padding:2px 10px;border-radius:12px;font-size:13px;font-weight:600;background:light-dark(#fbe4e1,#4a2020)}.pill.ok{background:light-dark(#dff1e5,#173524)}.av{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--wine);color:#fff;font-size:20px;font-weight:600;flex:none}.no{display:grid;place-items:center;background:var(--card);color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:14px}.tile{padding:0;background:var(--sur);border-radius:14px;box-shadow:var(--sh);text-align:start;overflow:hidden;font-weight:400}.tile img{display:block;width:100%;aspect-ratio:5/4;object-fit:cover}.tile div{padding:10px 12px}.tile b{display:block;overflow-wrap:anywhere}
+.empty{text-align:center;padding:36px 16px;color:var(--soft)}
+nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--sur);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 8px 10px}nav button{flex:1;max-width:200px;background:none;color:var(--soft);display:grid;justify-items:center;padding:4px;font-size:14px}nav button[aria-current]{color:var(--act)}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(680px,100%);max-width:100%;max-height:100dvh;border-radius:16px;overscroll-behavior:contain}dialog::backdrop{background:#1b0610b0}
+@media(max-width:700px){#sheet,#pick{height:100dvh;border-radius:0}}
+.top{position:sticky;top:0;z-index:2;background:var(--wine);color:#fff;padding:8px 16px}.top h2{font-size:20px}.top button{background:#ffffff24;color:#fff;width:44px;padding:0;display:grid;place-items:center;border-radius:50%}.save{position:sticky;bottom:0;z-index:2;background:var(--sur);margin:0 -16px -16px;padding:10px 16px 14px;box-shadow:0 -2px 10px #00000018}.save .err:empty{display:none}.save .err{margin-bottom:8px}.save .foot button{flex:1 1 0;min-height:48px}.body{padding:16px;display:grid;gap:14px}.foot{display:flex;flex-wrap:wrap;gap:10px}.foot button:not(.go){background:var(--sur);box-shadow:var(--sh)}.foot button{display:flex;gap:8px;align-items:center;justify-content:center;padding-inline:10px}.foot button{flex:1 1 140px}
+label{display:grid;gap:4px;font-weight:500;align-content:start}label input,label select,label textarea{font-weight:400}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.line{background:var(--sur);border-radius:14px;box-shadow:var(--sh);padding:14px;display:grid;gap:12px}.line button{background:var(--card)}.line button.go{background:var(--act)}.mat{display:flex;gap:12px;align-items:center;text-align:start;width:100%;padding:8px;border:1px dashed var(--soft)}.mat img,.th{width:52px;height:52px;object-fit:cover;border-radius:8px;flex:none}
+.photos{display:flex;gap:10px;flex-wrap:wrap}.photos figure{margin:0;width:104px}.photos img{width:104px;height:104px;object-fit:cover;border-radius:10px;display:block}.photos button{width:100%;font-size:14px;padding:4px}
+.tot p{display:flex;justify-content:space-between;gap:12px}.tot .big{font-size:22px;font-weight:700}
+.err{color:var(--due);font-weight:600}.big1{width:100%;max-height:60vh;object-fit:contain;border-radius:12px;background:var(--card)}
+canvas{width:100%;height:auto;display:block;border-radius:12px;box-shadow:var(--sh)}.box{background:var(--sur);border-radius:14px;box-shadow:var(--sh);padding:14px;display:grid;gap:8px}.add{border:1.5px dashed var(--act);background:none;color:var(--act)}
+#toast{position:fixed;inset:auto 16px 96px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;border:0}
+input[type=file]{padding:11px}
+#pr{display:none}ol{margin:0;padding-left:22px}
+@media print{#login{display:none!important}@page{size:A4;margin:10mm}html,body{background:#fff!important;padding:0!important}body>*:not(#pr){display:none!important}#pr{display:block!important;margin:0 auto;max-width:100%;max-height:275mm}}
+.wa{display:grid;place-items:center;min-height:52px;border-radius:10px;background:#0b6b3f;color:#fff;font-weight:700;text-decoration:none;padding:8px 16px}#saved{padding-block:20px;text-align:center}
+</style>
+<nav aria-label="મેનુ"><button data-tab="bills"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>બિલ</button><button data-tab="customers"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/></svg>ગ્રાહકો</button><button data-tab="samples"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>સેમ્પલ</button><button data-tab="dash"><svg viewBox="0 0 24 24"><path d="M4 20V11h4v9zM10 20V4h4v16zM16 20v-6h4v6z"/></svg>ડેશબોર્ડ</button></nav>
+<img id="pr" alt=""><dialog id="sheet"></dialog><dialog id="pick"></dialog><dialog id="ask"></dialog><div id="toast" popover="manual" role="status"></div>
+<script>
+{
+const $=i=>document.getElementById(i),e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const lat=s=>String(s??'').replace(/[૦-૯]/g,c=>c.charCodeAt(0)-2790);
+const num=s=>{const t=lat(s).replace(/[,\s₹]/g,'');return t===''?0:/^\d*\.?\d*$/.test(t)&&t!=='.'?+t:NaN};
+const r2=n=>Math.round(n*100)/100,rs=n=>'₹'+(+n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dt=s=>s?String(s).split('-').reverse().join('/'):'';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const TYPES=['વેલ્વેટ','લેધર','રેક્ઝિન','લિનન','જ્યુટ','કોટન','લાકડું','ફોમ','અન્ય'],UNITS=['નંગ','સેટ','સીટ','મીટર','ફૂટ'];
+const LOGO='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 120 120"><circle cx="60" cy="60" r="59" fill="#f3b21b"/><circle cx="60" cy="60" r="54" fill="#6d1231"/><circle cx="60" cy="60" r="48.5" fill="none" stroke="#f3b21b" stroke-width="1.8" stroke-dasharray="5.5 3.7" stroke-linecap="round"/><g fill="none" stroke="#f3b21b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M60 56V20M46 25c-3 15 4 20 14 20s17-5 14-20"/></g><path d="M60 14l4.5 9h-9zM45 17l5 9-8 1zM75 17l3 10-8-1z" fill="#f3b21b"/><g fill="#fff"><path d="M34 70v-9q0-7 7-7h16.700q1.300 0 1.300 1.300V70zM61 70V55.300q0-1.300 1.300-1.300H79q7 0 7 7v9z"/><path d="M24 70q0-6 5.500-6t5.500 6v3h50v-3q0-6 5.500-6t5.500 6v14q0 3-3 3H27q-3 0-3-3z"/></g><path d="M35 79h50" stroke="#6d1231" stroke-width="1.800" stroke-dasharray="4 2.600"/><path d="M33 87h6l-1.500 7h-3zM81 87h6l-1.500 7h-3z" fill="#f3b21b"/></svg>`);$('logo').src=LOGO;
+const D={customers:[],samples:[],bills:[],settings:[]},ready={};
+let db=null,assets=null,dl=null,desk=null,loaded=false,tab='bills',bfil='બધા',sfil='બધા',per='આ મહિનો',tint=null,ed=null,view=null,dirty=false,busy=false;
+const get=(c,id)=>D[c].find(x=>x.id===id),shop=()=>get('settings','shop')||{};
+
+/* ---- material pictures: a real photo if there is one, otherwise a drawn swatch ---- */
+const cache={};
+function swatch(type,color){
+  const c=/^#[0-9a-f]{6}$/i.test(color||'')?color:'#8a6a5a',key=type+c;if(cache[key])return cache[key];
+  const N=240,cv=document.createElement('canvas');cv.width=cv.height=N;const x=cv.getContext('2d'),im=x.createImageData(N,N),px=im.data,rgb=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+  const h=(a,b)=>{let n=Math.imul(a,374761393)+Math.imul(b,668265263);n=Math.imul(n^(n>>>13),1274126177);return((n^(n>>>16))>>>0)/4294967296},md=(a,n)=>((a%n)+n)%n;
+  const nz=(u,v,p,q)=>{const a=Math.floor(u),b=Math.floor(v),f=u-a,g=v-b,F=f*f*(3-2*f),G=g*g*(3-2*g),H=(i,j)=>h(md(i,p),md(j,q));return(H(a,b)*(1-F)+H(a+1,b)*F)*(1-G)+(H(a,b+1)*(1-F)+H(a+1,b+1)*F)*G};
+  const cell=(u,v,p)=>{const a=Math.floor(u),b=Math.floor(v);let m=9,n=9;for(let j=-1;j<2;j++)for(let i=-1;i<2;i++){const A=md(a+i,p),B=md(b+j,p),d=Math.hypot(a+i+h(A,B)-u,b+j+h(A+99,B)-v);if(d<m){n=m;m=d}else if(d<n)n=d}return n-m};
+  const ht=(X,Y)=>type==='લેધર'?Math.min(.34,cell(X/12,Y/12,20))*2+nz(X/40,Y/40,6,6)*.4:type==='રેક્ઝિન'?Math.min(.28,cell(X/7.5,Y/7.5,32))*1.7:type==='ફોમ'?Math.min(.5,cell(X/8,Y/8,30)):0;
+  const wv=type==='જ્યુટ'?12:type==='લિનન'?5:4;
+  for(let Y=0;Y<N;Y++)for(let X=0;X<N;X++){let k=1;const g=h(X,Y)-.5;
+    if(type==='વેલ્વેટ')k=.84+nz(X/60,Y/60,4,4)*.12+nz(X/2,Y/12,120,20)*.14+g*.1;
+    else if(type==='લાકડું'){const w=nz(X/60,Y/12,4,20)*3+nz(X/120,Y/30,2,8)*5;k=.76+(.5+.5*Math.sin(w*6.283))*.22+nz(X/30,Y/2,8,120)*.18+g*.05}
+    else if(type==='લેધર'||type==='રેક્ઝિન'||type==='ફોમ')k=.92+(ht(X,Y)-ht(X-1,Y-1))*(type==='ફોમ'?.7:1)+(ht(X,Y)-.5)*.16+g*.03;
+    else{const a=Math.floor(X/wv),b=Math.floor(Y/wv),over=(a+b)%2,u=(X%wv+.5)/wv,v=(Y%wv+.5)/wv,t=over?v:u,l=over?u:v;k=.6+Math.sin(t*3.1416)*.36+Math.sin(l*3.1416)*.1+(over?h(b,7):h(a,3))*.2-.1+g*.12}
+    const i=(Y*N+X)*4;for(let q=0;q<3;q++)px[i+q]=Math.max(0,Math.min(255,rgb[q]*k+(k>1?(k-1)*60:0)));px[i+3]=255}
+  x.putImageData(im,0,0);return cache[key]=cv.toDataURL('image/png');
+}
+const pic=s=>s?.photos?.[0]?photoUrl(s.photos[0]):swatch(s?.type,s?.color);
+let pn=0;
+function sofa(url,wall){const p='p'+(++pn);return `<svg viewBox="0 0 600 270" role="img" aria-label="સોફા પર મટીરિયલનો દેખાવ"><defs><pattern id="${p}" width="120" height="120" patternUnits="userSpaceOnUse"><image href="${e(url)}" width="120" height="120" preserveAspectRatio="xMidYMid slice"/></pattern><linearGradient id="${p}g" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient></defs>
+${wall?'<circle cx="300" cy="140" r="128" fill="#8b2347"/>':''}<ellipse cx="300" cy="250" rx="270" ry="13" fill="#000" opacity=".3"/>
+<path d="M92 222h16l-5 30h-7zM492 222h16l-4 30h-7z" fill="#d99a4e"/>
+${['M100 74q0-32 32-32h336q32 0 32 32v120H100z','M120 82q0-22 22-22h134q22 0 22 22v84H120z','M302 82q0-22 22-22h134q22 0 22 22v84H302z','M96 184h408v44H96z','M112 154q0-12 12-12h162q12 0 12 12v22q0 12-12 12H112z','M302 154q0-12 12-12h162q12 0 12 12v34H314q-12 0-12-12z','M46 132q0-28 34-28t34 28v98H62q-16 0-16-16z','M486 132q0-28 34-28t34 28v82q0 16-16 16h-52z'].map(d=>`<path d="${d}" fill="url(#${p})"/><path d="${d}" fill="url(#${p}g)" stroke="#000" stroke-opacity=".28" stroke-width="1.5"/>`).join('')}
+<path d="M56 134q4-20 24-20M496 134q4-20 24-20" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`}
+
+/* ---- storage ---- */
+const sortAll=()=>{D.customers.sort((a,b)=>String(a.name).localeCompare(String(b.name),'gu'));D.samples.sort((a,b)=>String(a.name).localeCompare(String(b.name),'gu'));D.bills.sort((a,b)=>b.no-a.no)};
+async function put(c,id,data){const x={...data};delete x.id;if(db)await db.doc(c+'/'+id).set(JSON.parse(JSON.stringify(x)));else{D[c]=D[c].filter(y=>y.id!==id).concat({...x,id});sortAll();render()}}
+async function del(c,id){if(db)await db.doc(c+'/'+id).delete();else{D[c]=D[c].filter(y=>y.id!==id);render()}}
+const note=t=>{$('note').textContent=t||'';$('note').hidden=!t};
+const fail=x=>x?.code==='quota_exceeded'?'જગ્યા ભરાઈ ગઈ છે. જૂનો ડેટા કે ફોટા કાઢો.':x?.code==='invalid_argument'?'સેવ ન થયું. તમને ફેરફાર કરવાની પરવાનગી નથી.':'સેવ ન થયું. ઇન્ટરનેટ તપાસીને ફરી પ્રયત્ન કરો.';
+async function start(){
+  const use=n=>window.claude?.use?claude.use(n).catch(()=>null):Promise.resolve(null);
+  use('assets').then(a=>{assets=a});use('downloads').then(a=>{dl=a});use('desktop').then(async a=>{desk=a;if(a?.app?.dock){const i=await img(LOGO),c=document.createElement('canvas');c.width=c.height=256;c.getContext('2d').drawImage(i,0,0,256,256);a.app.dock.setIcon(c.toDataURL('image/png')).catch(()=>{})}});
+  const t=setTimeout(()=>{if(!loaded)note('ડેટા સુધી પહોંચી શકાતું નથી. ઇન્ટરનેટ તપાસો; જોડાશે એટલે જાતે લોડ થશે.')},10000);
+  db=await use('db');
+  if(!db){clearTimeout(t);loaded=true;note('ડેટા સાથે જોડાણ થયું નહીં. પેજ ફરી ખોલો.');render();return}
+  for(const c of Object.keys(D))db.collection(c).onSnapshot(s=>{
+    D[c]=s.docs.map(d=>({...d.data(),id:d.id}));sortAll();
+    if(!s.metadata.fromCache)ready[c]=1;
+    if(!loaded&&Object.keys(D).every(k=>ready[k])){loaded=true;clearTimeout(t);note('');$('saved').hidden=false;restore()}
+    render();
+  },()=>{clearTimeout(t);note('ડેટા સાથેનું જોડાણ તૂટી ગયું. પેજ ફરી ખોલો.')});
+}
+
+/* ---- bill maths ---- */
+function sum(b){const sub=r2(b.lines.reduce((t,l)=>t+r2(num(l.qty)*num(l.rate)),0)),dis=num(b.discount),tax=r2((sub-dis)*num(b.gst)/100),total=Math.round(sub-dis+tax),paid=num(b.paid);return{sub,dis,tax,total,paid,due:r2(total-paid)}}
+
+/* ---- lists ---- */
+const hit=(q,...f)=>{q=lat(q).trim().toLowerCase();return !q||f.some(x=>lat(x).toLowerCase().includes(q))};
+const chips=(a,v,k)=>a.map(x=>`<button data-chip="${k}" data-v="${e(x)}" aria-pressed="${x===v}">${e(x)}</button>`).join('');
+const empty=t=>`<p class="empty">${loaded?t:'લોડ થાય છે…'}</p>`;
+const thumb=m=>m?`<img class="th" alt="" src="${e(pic(m))}">`:`<span class="th no">${I(IC.sofa)}</span>`;
+const billRow=b=>{const s=sum(b);return `<button class="item" data-a="bill" data-id="${e(b.id)}">${thumb(b.lines[0]?.mat)}<span class="grow" style="flex:1"><b>${e(b.cust.name)}</b><span class="soft">બિલ ${e(b.no)} · ${e(dt(b.date))}<br>${e(b.lines.map(l=>l.item).join(', '))}</span></span><span class="amt"><b>${rs(s.total)}</b><span class="pill ${s.due>0?'due':'ok'}">${s.due>0?'બાકી '+rs(s.due):'ચૂકવેલ'}</span></span></button>`};
+function drawSofa(){
+  const s=get('samples',tint)||D.samples.find(x=>x.type!=='લાકડું'&&x.type!=='ફોમ');
+  $('sofa').innerHTML=sofa(s?pic(s):swatch('વેલ્વેટ','#d9a21b'),true);
+  $('sw').innerHTML=D.samples.filter(x=>x.type!=='લાકડું'&&x.type!=='ફોમ').slice(0,20).map(x=>`<button data-a="tint" data-id="${e(x.id)}" aria-pressed="${x===s}" aria-label="${e(x.name)}" style="background-image:url('${e(pic(x))}')"></button>`).join('');
+  $('swn').textContent=s?s.name+' · '+s.type:'';
+}
+let heroKey='';
+function render(){
+  $('shopn').textContent=shop().name||'ચામુંડા લાઇનિંગ';
+  for(const t of['bills','customers','samples','dash']){$('v-'+t).hidden=t!==tab}
+  document.querySelectorAll('[data-tab]').forEach(b=>b.dataset.tab===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  const hk=JSON.stringify([D.samples,tint]);if(hk!==heroKey){heroKey=hk;drawSofa()}
+  const m=today().slice(0,7);let due=0,sale=0;D.bills.forEach(b=>{const s=sum(b);due+=Math.max(0,s.due);if(String(b.date).startsWith(m))sale+=s.total});
+  $('fig').innerHTML=`<p><b style="color:var(--due)">${rs(due)}</b>કુલ બાકી રકમ</p><p><b>${rs(sale)}</b>આ મહિનાનું વેચાણ</p>`;
+  $('bf').innerHTML=chips(['બધા','બાકી','પૂરું ચૂકવેલ'],bfil,'b');$('sf').innerHTML=chips(['બધા',...TYPES.filter(t=>D.samples.some(s=>s.type===t))],sfil,'s');
+  const bl=D.bills.filter(b=>(bfil==='બધા'||(sum(b).due>0)===(bfil==='બાકી'))&&hit($('q-bills').value,b.cust.name,b.cust.mobile,b.no));
+  $('l-bills').innerHTML=bl.map(billRow).join('')||empty(D.bills.length?'આ શોધમાં કોઈ બિલ નથી.':'હજુ કોઈ બિલ નથી. "નવું બિલ" દબાવો.');
+  const cl=D.customers.filter(c=>hit($('q-customers').value,c.name,c.mobile,c.village));
+  $('l-customers').innerHTML=cl.map(c=>{const d=owed(c.id);return `<button class="item" data-a="cust" data-id="${e(c.id)}"><span class="av" aria-hidden="true">${e(ini(c.name))}</span><span style="flex:1"><b>${e(c.name)}</b><span class="soft">${e([c.mobile,c.village].filter(Boolean).join(' · '))}</span></span><span class="amt">${d>0?`<span class="pill due">બાકી ${rs(d)}</span>`:''}</span></button>`}).join('')||empty(D.customers.length?'આ શોધમાં કોઈ ગ્રાહક નથી.':'હજુ કોઈ ગ્રાહક નથી. "ગ્રાહક ઉમેરો" દબાવો.');
+  const sl=D.samples.filter(s=>(sfil==='બધા'||s.type===sfil)&&hit($('q-samples').value,s.name,s.code,s.colorName));
+  $('l-samples').innerHTML=sl.length?`<div class="grid">${sl.map(s=>tile(s,'samp')).join('')}</div>`:empty(D.samples.length?'આ શોધમાં કોઈ સેમ્પલ નથી.':'હજુ કોઈ સેમ્પલ નથી. "સેમ્પલ ઉમેરો" દબાવીને ફોટો મૂકો.');
+  if(tab==='dash')dash();
+  if(!ed&&view)show();
+}
+const MN=['જાન્યુ','ફેબ્રુ','માર્ચ','એપ્રિલ','મે','જૂન','જુલાઈ','ઑગસ્ટ','સપ્ટે','ઑક્ટો','નવે','ડિસે'];
+const ym=(y,m)=>{const d=new Date(y,m,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
+const sh=n=>'₹'+(n>=1e7?r2(n/1e7).toFixed(1).replace('.0','')+'Cr':n>=1e5?(n/1e5).toFixed(1).replace('.0','')+'L':n>=1e3?(n/1e3).toFixed(1).replace('.0','')+'K':Math.round(n));
+function dash(){
+  $('pf').innerHTML=chips(['આ મહિનો','ગયો મહિનો','નાણાકીય વર્ષ','બધો સમય'],per,'p');
+  if(!D.bills.length){$('dash').innerHTML=`<div class="box full">${empty('પહેલું બિલ બનાવો એટલે અહીં આખા ધંધાનો હિસાબ દેખાશે.')}</div>`;return}
+  const now=new Date(),y=now.getFullYear(),m=now.getMonth(),fy=m<3?y-1:y,[from,to]=per==='આ મહિનો'?[ym(y,m),ym(y,m)]:per==='ગયો મહિનો'?[ym(y,m-1),ym(y,m-1)]:per==='નાણાકીય વર્ષ'?[ym(fy,3),ym(fy,14)]:['','9999'];
+  const bs=D.bills.filter(b=>{const k=String(b.date).slice(0,7);return k>=from&&k<=to});
+  let sale=0,paid=0;const mats={},mon={},owe={};
+  for(const b of bs){const s=sum(b);sale+=s.total;paid+=s.paid;for(const l of b.lines)if(l.mat){const x=mats[l.mat.id]??={mat:get('samples',l.mat.id)||l.mat,amt:0,n:0};x.amt+=l.qty*l.rate;x.n++}}
+  for(const b of D.bills){const s=sum(b),k=String(b.date).slice(0,7);mon[k]=(mon[k]||0)+s.total;if(s.due>0){const x=owe[b.custId]??={id:b.custId,name:get('customers',b.custId)?.name||b.cust.name,bill:b.id,due:0,n:0};x.due+=s.due;x.n++}}
+  const six=[5,4,3,2,1,0].map(i=>{const k=ym(y,m-i);return{k,v:mon[k]||0,l:MN[+k.slice(5)-1]}}),mx=Math.max(1,...six.map(x=>x.v)),pct=sale?paid/sale*100:0;
+  const rank=Object.values(mats).sort((a,b)=>b.amt-a.amt).slice(0,5),rm=rank[0]?.amt||1,ow=Object.values(owe).sort((a,b)=>b.due-a.due),od=ow.reduce((t,x)=>t+x.due,0);
+  const dv=D.bills.filter(b=>b.delivery&&b.delivery>=today()).sort((a,b)=>a.delivery.localeCompare(b.delivery));
+  const none=t=>`<p class="soft">${t}</p>`;
+  $('dash').innerHTML=`<div class="hero full"><span>કુલ વેચાણ · ${e(per)}</span><b>${rs(sale)}</b><div class="meter" role="img" aria-label="${Math.floor(pct)}% રકમ મળેલ"><i style="width:${pct}%"></i></div><div class="row"><p><span>મળેલ (${Math.floor(pct)}%)</span><b>${rs(paid)}</b></p><p style="text-align:end"><span>બાકી</span><b>${rs(r2(sale-paid))}</b></p></div></div>
+  <div class="box kp full"><p><b>${bs.length}</b><span class="soft">બિલ</span></p><p><b>${new Set(bs.map(b=>b.custId)).size}</b><span class="soft">ગ્રાહકોએ ખરીદ્યું</span></p><p><b>${bs.length?sh(sale/bs.length):'–'}</b><span class="soft">સરેરાશ બિલ</span></p></div>
+  <div class="box"><h3>છેલ્લા 6 મહિનાનું વેચાણ</h3><div class="cols">${six.map(x=>`<div title="${e(x.l+': '+rs(x.v))}"><span>${x.v?sh(x.v):'–'}</span><i style="height:${x.v/mx*130}px"></i><span>${x.l}</span></div>`).join('')}</div></div>
+  <div class="box"><h3>સૌથી વધુ ચાલતા મટીરિયલ</h3><p class="soft">${e(per)}, વેચાણની રકમ પ્રમાણે (વળતર અને GST પહેલાં)</p>${rank.map(x=>`<div class="rk">${thumb(x.mat)}<div><p><b>${e(x.mat.name)}</b><span>${rs(r2(x.amt))}</span></p><em style="width:${x.amt/rm*100}%"></em></div></div>`).join('')||none('આ સમયમાં મટીરિયલ સાથેનું કોઈ બિલ નથી.')}</div>
+  <div class="box"><h3>કોની પાસે બાકી છે</h3><p class="soft">આજ સુધીના બધા બિલ, કુલ ${rs(r2(od))}</p>${ow.slice(0,5).map(x=>`<button class="item" data-a="${get('customers',x.id)?'cust':'bill'}" data-id="${e(get('customers',x.id)?x.id:x.bill)}"><span class="av" aria-hidden="true">${e(ini(x.name))}</span><span style="flex:1"><b>${e(x.name)}</b><span class="soft">${x.n} બિલ બાકી</span></span><span class="pill due">${rs(r2(x.due))}</span></button>`).join('')||none('કોઈ રકમ બાકી નથી.')}${ow.length>5?none(`બીજા ${ow.length-5} ગ્રાહક "ગ્રાહકો" ટેબમાં છે.`):''}</div>
+  <div class="box"><h3>આવનારી ડિલિવરી</h3>${dv.slice(0,5).map(b=>`<button class="item" data-a="bill" data-id="${e(b.id)}">${thumb(b.lines[0]?.mat)}<span style="flex:1"><b>${e(b.cust.name)}</b><span class="soft">બિલ ${e(b.no)} · ${e(b.lines.map(l=>l.item).join(', '))}</span></span><span class="amt"><b>${b.delivery===today()?'આજે':e(dt(b.delivery))}</b></span></button>`).join('')||none('બિલમાં ડિલિવરી તારીખ નાખશો એટલે અહીં દેખાશે.')}${dv.length>5?none(`બીજી ${dv.length-5} ડિલિવરી બાકી.`):''}</div>
+  <p class="soft full" style="text-align:center">કુલ ${D.customers.length} ગ્રાહકો અને ${D.samples.length} સેમ્પલ યાદીમાં છે.</p>`;
+}
+const ini=n=>{try{return[...new Intl.Segmenter('gu').segment(String(n).trim())][0]?.segment||''}catch{return String(n).trim()[0]||''}};
+const owed=id=>D.bills.filter(b=>b.custId===id).reduce((t,b)=>t+Math.max(0,sum(b).due),0);
+const tile=(s,a)=>`<button class="tile" data-a="${a}" data-id="${e(s.id)}"><img alt="" loading="lazy" src="${e(pic(s))}"><div><b>${e(s.name)}</b><span class="soft">${e([s.type,s.code].filter(Boolean).join(' · '))}</span><br>${s.rate?rs(s.rate)+' / '+e(s.unit||'મીટર'):''}</div></button>`;
+
+/* ---- sheets ---- */
+const I=p=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`,IC={share:'M12 15V3M8 7l4-4 4 4M5 12v8h14v-8',print:'M7 9V3h10v6M7 18H4V9h16v9h-3M7 14h10v7H7z',x:'M6 6l12 12M18 6L6 18',plus:'M12 5v14M5 12h14',down:'M12 4v11M7 11l5 5 5-5M5 20h14',edit:'M4 20l1-5L16 4l4 4L9 19z',bin:'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13',copy:'M9 9h11v11H9zM5 15H4V4h11v1',bill:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',sofa:'M5 11V7q0-2 2-2h10q2 0 2 2v4M3 11q3 0 3 4h12q0-4 3-4v8H3z',mat:'M4 4h16v16H4zM4 12h16M12 4v16'};
+const top_=t=>`<div class="top row"><h2 class="grow">${e(t)}</h2><button data-a="close" aria-label="બંધ કરો">${I(IC.x)}</button></div>`;
+const open_=h=>{const s=$('sheet'),y=s.scrollTop;s.innerHTML=h;if(!s.open){s.showModal();s.scrollTop=0}else s.scrollTop=y};
+function show(){
+  const{k,id}=view;
+  if(k==='bill'){const b=get('bills',id);if(!b)return shut();const s=sum(b);
+    open_(top_('બિલ '+b.no)+`<div class="body"><canvas id="cv" role="img" aria-label="${e(b.cust.name)}, કુલ ${rs(s.total)}, બાકી ${rs(s.due)}"></canvas>
+    ${s.due>0?`<div class="line"><label>મળેલ રકમ ઉમેરો (બાકી ${rs(s.due)})<input id="payamt" inputmode="decimal" autocomplete="off"></label><p class="err" id="perr" role="alert"></p><button class="go" data-a="pay" style="background:var(--act)">રકમ જમા કરો</button></div>`:''}
+    <a class="wa" id="wa" target="_blank" rel="noopener" href="${e(wa(b))}">WhatsApp પર બિલ મોકલો</a><p class="soft">${waNo(b)?e(b.cust.name)+' ની ચેટ બિલના લખાણ સાથે ખૂલશે.':'WhatsApp માં કોને મોકલવું તે પસંદ કરો.'} </p>${canShare?`<div class="foot"><button data-a="share">${I(IC.share)}બિલનો ફોટો શેર કરો</button><button data-a="sharepdf">${I(IC.share)}PDF શેર કરો</button></div>`:""}
+    <div class="foot"><button class="go" data-a="print" style="min-height:52px">${I(IC.print)}બિલ પ્રિન્ટ કરો</button></div>
+    <div class="foot"><button data-a="pdf">${I(IC.down)}PDF ડાઉનલોડ</button><button data-a="png">${I(IC.down)}ફોટો ડાઉનલોડ</button><button data-a="copy">${I(IC.copy)}લખાણ કોપી કરો</button></div>
+    <div class="foot"><button data-a="editbill">${I(IC.edit)}બિલ સુધારો</button><button class="bad" data-a="delbill">${I(IC.bin)}બિલ કાઢી નાખો</button></div></div>`);paint(b,$('cv'))}
+  if(k==='cust'){const c=get('customers',id);if(!c)return shut();const bs=D.bills.filter(b=>b.custId===id),d=owed(id);
+    open_(top_(c.name)+`<div class="body"><div class="box"><p>${e([c.mobile,c.address,c.village].filter(Boolean).join(', '))||'<span class="soft">મોબાઇલ કે સરનામું ઉમેરેલું નથી</span>'}</p>${c.note?`<p>${e(c.note)}</p>`:''}<p class="${d>0?'due':'ok'}"><b>${d>0?'કુલ બાકી '+rs(d):'કંઈ બાકી નથી'}</b></p></div>
+    <div class="foot"><button class="go" data-a="newbill" data-id="${e(id)}">${I(IC.bill)}આ ગ્રાહકનું બિલ બનાવો</button><button data-a="editcust">${I(IC.edit)}માહિતી સુધારો</button><button class="bad" data-a="delcust">${I(IC.bin)}ગ્રાહક કાઢી નાખો</button></div><h3>બિલ</h3><div>${bs.map(billRow).join('')||'<p class="soft">હજુ કોઈ બિલ નથી.</p>'}</div></div>`)}
+  if(k==='samp'){const s=get('samples',id);if(!s)return shut();
+    open_(top_(s.name)+`<div class="body">${(s.photos?.length?s.photos.map(photoUrl):[pic(s)]).map(u=>`<img class="big1" alt="${e(s.name)}" src="${e(u)}">`).join('')}
+    <p><b>${e(s.type)}</b>${s.colorName?' · '+e(s.colorName):''}${s.code?' · કોડ '+e(s.code):''}</p>${s.rate?`<h3>${rs(s.rate)} / ${e(s.unit||'મીટર')}</h3>`:''}${s.note?`<p>${e(s.note)}</p>`:''}
+    ${s.type==='લાકડું'||s.type==='ફોમ'?'':`<h3>સોફા પર આવું લાગશે</h3>${sofa(pic(s))}`}
+    <div class="foot"><button data-a="editsamp">${I(IC.edit)}સેમ્પલ સુધારો</button><button class="bad" data-a="delsamp">${I(IC.bin)}સેમ્પલ કાઢી નાખો</button></div></div>`)}
+}
+const f=(k,l,x='')=>`<label>${l}<input id="f-${k}" data-f="${k}" value="${e(ed.d[k])}" autocomplete="off" ${x}></label>`;
+const opt=(a,v)=>a.map(x=>`<option ${x===v?'selected':''}>${e(x)}</option>`).join('');
+const saveBar=`<div class="save"><p class="err" id="err" role="alert"></p><div class="foot"><button data-a="close">રદ કરો</button><button class="go" data-a="save"><span>સેવ કરો</span><b id="stot"></b></button></div></div>`;
+function form(){
+  const d=ed.d,n=!ed.id;
+  if(ed.k==='cust')open_(top_(n?'નવો ગ્રાહક':'ગ્રાહક સુધારો')+`<div class="body">${f('name','ગ્રાહકનું નામ *','maxlength="80"')}${f('mobile','મોબાઇલ નંબર','inputmode="tel" maxlength="14"')}${f('village','ગામ / શહેર','maxlength="60"')}<label>સરનામું<textarea id="f-address" data-f="address" rows="2" maxlength="200">${e(d.address)}</textarea></label>${f('note','નોંધ','maxlength="200"')}${saveBar}</div>`);
+  if(ed.k==='shop')open_(top_('દુકાનની વિગત')+`<div class="body"><p class="soft">આ વિગત દરેક બિલ પર છપાશે.</p>${f('name','દુકાનનું નામ *','maxlength="60"')}${f('owner','માલિકનું નામ','maxlength="60"')}${f('mobile','મોબાઇલ નંબર','inputmode="tel" maxlength="40"')}${f('address','સરનામું','maxlength="160"')}${f('gstin','GST નંબર (હોય તો)','maxlength="15"')}<label>બિલ નીચેની શરત / નોંધ<textarea id="f-terms" data-f="terms" rows="2" maxlength="250">${e(d.terms)}</textarea></label><button class="bad" data-a="logout">સાઇન આઉટ</button>${saveBar}</div>`);
+  if(ed.k==='samp')open_(top_(n?'નવું સેમ્પલ':'સેમ્પલ સુધારો')+`<div class="body"><div class="photos">${d.photos.map((p,i)=>`<figure><img alt="ફોટો ${i+1}" src="${e(photoUrl(p))}"><button data-a="rmphoto" data-i="${i}">ફોટો કાઢો</button></figure>`).join('')}</div>
+    ${d.photos.length<5?`<label>મટીરિયલના ફોટા (વધુમાં વધુ 5)<input type="file" id="file" accept="image/*" multiple></label>`:''}<p class="soft" id="up" role="status"></p>
+    ${f('name','મટીરિયલનું નામ *','maxlength="80"')}<div class="two"><label>પ્રકાર<select id="f-type" data-f="type">${opt(TYPES,d.type)}</select></label>${f('code','કોડ','maxlength="30"')}</div><div class="two">${f('colorName','રંગનું નામ','maxlength="30"')}<label>રંગ (ફોટો ન હોય ત્યારે)<input type="color" id="f-color" data-f="color" value="${e(d.color)}" style="padding:4px"></label></div><div class="two">${f('rate','ભાવ (₹)','inputmode="decimal"')}<label>એકમ<select id="f-unit" data-f="unit">${opt(['મીટર','ફૂટ','નંગ','શીટ'],d.unit)}</select></label></div>${f('note','નોંધ','maxlength="200"')}${saveBar}</div>`);
+  if(ed.k==='bill'){open_(top_(n?'નવું બિલ':'બિલ '+d.no+' સુધારો')+`<div class="body">${n?`<p class="box" style="display:flex;justify-content:space-between"><span>બિલ નંબર (આપોઆપ)</span><b>${nextNo()}</b></p>`:''}
+    <label>ગ્રાહક *<select id="f-custId" data-f="custId"><option value="">ગ્રાહક પસંદ કરો</option>${!n&&d.custId&&!get('customers',d.custId)?`<option value="${e(d.custId)}" selected>${e(d.cust.name)} (યાદીમાંથી કાઢેલ)</option>`:''}${D.customers.map(c=>`<option value="${e(c.id)}" ${c.id===d.custId?'selected':''}>${e([c.name,c.village].filter(Boolean).join(', '))}</option>`).join('')}<option value="+" ${d.custId==='+'?'selected':''}>+ નવો ગ્રાહક</option></select></label>
+    ${d.custId==='+'?`<div class="line">${f('nname','નવા ગ્રાહકનું નામ *','maxlength="80"')}<div class="two">${f('nmobile','મોબાઇલ','inputmode="tel" maxlength="14"')}${f('nvillage','ગામ / શહેર','maxlength="60"')}</div></div>`:''}
+    <div class="two">${f('date','બિલ તારીખ *','type="date"')}${f('delivery','ડિલિવરી તારીખ','type="date"')}</div><h3>સોફા / વસ્તુ</h3>
+    ${d.lines.map((l,i)=>`<div class="line"><label>વસ્તુનું નામ *<input id="l-${i}-item" data-l="${i}" data-f="item" value="${e(l.item)}" list="items" maxlength="80" autocomplete="off" placeholder="દા.ત. 3 સીટર સોફા"></label>
+    <button class="mat" data-a="pickmat" data-i="${i}">${l.mat?`<img alt="" src="${e(pic(l.mat))}"><span>${e(l.mat.name)}<br><span class="soft">${e([l.mat.type,l.mat.code].filter(Boolean).join(' · '))}</span></span>`:`<span class="th no">${I(IC.mat)}</span><span>મટીરિયલ સેમ્પલ પસંદ કરો</span>`}</button>
+    <div class="three"><label>નંગ *<input id="l-${i}-qty" data-l="${i}" data-f="qty" value="${e(l.qty)}" inputmode="decimal" autocomplete="off"></label><label>એકમ<select id="l-${i}-unit" data-l="${i}" data-f="unit">${opt(UNITS,l.unit)}</select></label><label>ભાવ (₹) *<input id="l-${i}-rate" data-l="${i}" data-f="rate" value="${e(l.rate)}" inputmode="decimal" autocomplete="off"></label></div>
+    <div class="row"><b class="grow" id="la-${i}"></b>${d.lines.length>1?`<button class="bad" data-a="rmline" data-i="${i}">વસ્તુ કાઢો</button>`:''}</div></div>`).join('')}
+    <datalist id="items">${['3 સીટર સોફા','2 સીટર સોફા','1 સીટર સોફા','L શેપ સોફા','સોફા કમ બેડ','દીવાન','રિક્લાઇનર','સોફા રિપેરિંગ'].map(x=>`<option value="${x}">`).join('')}</datalist>
+    <button class="add" data-a="addline" style="display:flex;gap:8px;align-items:center;justify-content:center">${I(IC.plus)}બીજી વસ્તુ ઉમેરો</button><div class="three">${f('discount','વળતર (₹)','inputmode="decimal"')}${f('gst','GST (%)','inputmode="decimal"')}${f('paid','મળેલ રકમ','inputmode="decimal"')}</div><div class="tot line" id="tot"></div>${f('note','નોંધ','maxlength="200"')}${saveBar}</div>`);totals()}
+}
+function totals(){const s=sum(ed.d),m=n=>isFinite(n)?rs(n):'–';ed.d.lines.forEach((l,i)=>{$('la-'+i).textContent=m(r2(num(l.qty)*num(l.rate)))});
+  $('stot').textContent=s.total>0?m(s.total):'';$('tot').innerHTML=`<p><span>સરવાળો</span><span>${m(s.sub)}</span></p>${s.dis?`<p><span>વળતર</span><span>− ${m(s.dis)}</span></p>`:''}${s.tax?`<p><span>GST</span><span>${m(s.tax)}</span></p>`:''}<p class="big"><span>કુલ</span><span>${m(s.total)}</span></p><p><span>બાકી</span><b>${m(s.due)}</b></p>`}
+const shut=()=>{view=null;ed=null;dirty=false;if($('sheet').open)$('sheet').close()};
+let askDone=null;
+const ask=(q,yes)=>new Promise(r=>{askDone=r;$('ask').innerHTML=`<div class="body"><p style="font-size:18px">${e(q)}</p><div class="foot"><button data-a="no">ના</button><button class="go" data-a="yes">${e(yes)}</button></div></div>`;$('ask').showModal()});
+const answer=v=>{if($('ask').open)$('ask').close();const r=askDone;askDone=null;r?.(v)};
+let tt;const toast=t=>{const x=$('toast');clearTimeout(tt);if(x.matches(':popover-open'))x.hidePopover();x.textContent=t;x.showPopover();tt=setTimeout(()=>x.hidePopover(),3000)};
+const drop=ids=>ids.forEach(p=>assets?.delete(p).catch(()=>{}));
+const usedPhoto=p=>D.bills.some(b=>b.lines.some(l=>l.mat?.photos?.includes(p)));
+async function close_(){
+  if(busy)return;
+  if(ed){if(dirty&&!await ask('સેવ કર્યા વગર બંધ કરવું છે?','હા, બંધ કરો'))return;
+    drop(ed.added||[]);const back=ed.back;ed=null;dirty=false;if(back){view=back;show()}else shut()}
+  else if(view?.from){view=view.from;show()}else shut();
+}
+const edit=(k,d,id)=>{if(!loaded)return toast('ડેટા લોડ થાય છે, થોડી રાહ જુઓ.');ed={k,d,id,added:[],back:view};view=null;dirty=false;form();$('sheet').scrollTop=0};
+const nextNo=()=>Math.max(+get('settings','counter')?.last||0,...D.bills.map(b=>+b.no||0))+1; /* a deleted bill's number is never used again */
+const line=()=>({item:'',mat:null,qty:'1',unit:'નંગ',rate:''});
+const mob=s=>lat(s).replace(/[\s-]/g,'').replace(/^\+91/,'');
+
+function custCheck(n,m,id){if(!n.trim())return'ગ્રાહકનું નામ લખો.';if(m&&!/^\d{10}$/.test(m))return'મોબાઇલ નંબર 10 આંકડાનો હોવો જોઈએ.';const o=m&&D.customers.find(c=>c.mobile===m&&c.id!==id);return o?`આ મોબાઇલ નંબર "${o.name}" ના નામે પહેલેથી છે.`:''}
+async function save(){
+  if(busy||!ed)return;const d=ed.d,id=ed.id||uid();let er='',c,o,nc=null;
+  if(ed.k==='cust'){o={name:d.name.trim(),mobile:mob(d.mobile),village:d.village.trim(),address:d.address.trim(),note:d.note.trim()};c='customers';er=custCheck(o.name,o.mobile,ed.id)}
+  if(ed.k==='shop'){o={...d,name:d.name.trim()};c='settings';if(!o.name)er='દુકાનનું નામ લખો.'}
+  if(ed.k==='samp'){const r=num(d.rate);c='samples';o={...d,name:d.name.trim(),rate:r};if(!o.name)er='મટીરિયલનું નામ લખો.';else if(isNaN(r))er='ભાવ આંકડામાં લખો.'}
+  if(ed.k==='bill'){c='bills';const s=sum(d);
+    if(!d.custId)er='ગ્રાહક પસંદ કરો.';
+    else if(d.custId==='+')er=custCheck(d.nname,mob(d.nmobile));
+    if(!er&&!d.date)er='બિલ તારીખ પસંદ કરો.';
+    if(!er&&d.delivery&&d.delivery<d.date)er='ડિલિવરી તારીખ બિલ તારીખ પહેલાંની ન હોઈ શકે.';
+    d.lines.forEach((l,i)=>{if(er)return;const t=`વસ્તુ ${i+1}: `;if(!l.item.trim())er=t+'નામ લખો.';else if(!(num(l.qty)>0))er=t+'નંગ 0 થી વધુ હોવા જોઈએ.';else if(!(num(l.rate)>0))er=t+'ભાવ 0 થી વધુ હોવો જોઈએ.'});
+    if(!er)er=isNaN(s.dis)||s.dis>s.sub?'વળતર સરવાળાથી વધુ ન હોઈ શકે.':isNaN(num(d.gst))||num(d.gst)>100?'GST 0 થી 100 વચ્ચે લખો.':isNaN(s.paid)||s.paid>s.total?'મળેલ રકમ કુલ બિલથી વધુ ન હોઈ શકે.':'';
+    if(!er){let cid=d.custId,cu=get('customers',cid)||d.cust;
+      if(cid==='+'){cid=uid();cu={name:d.nname.trim(),mobile:mob(d.nmobile),village:d.nvillage.trim(),address:'',note:''};nc=[cid,cu]}
+      o={no:ed.id?d.no:nextNo(),custId:cid,cust:{name:cu.name,mobile:cu.mobile||'',village:cu.village||'',address:cu.address||''},date:d.date,delivery:d.delivery,lines:d.lines.map(l=>({...l,item:l.item.trim(),qty:num(l.qty),rate:num(l.rate)})),discount:s.dis,gst:num(d.gst),paid:s.paid,note:d.note.trim()}}}
+  if(er){$('err').textContent=er;return}
+  busy=true;$('err').textContent='સેવ થાય છે…';
+  try{
+    if(nc){await put('customers',...nc);d.custId=nc[0]}
+    for(let k=0;;k++)try{await put(c,id,o);break}catch(x){if(x?.code!=='dup'||c!=='bills'||ed.id||k>20)throw x;o.no++}
+    if(c==='bills'&&!ed.id)await put('settings','counter',{last:o.no}).catch(()=>{});
+    if(ed.k==='samp')drop((ed.orig||[]).concat(ed.added).filter(p=>!o.photos.includes(p)&&!usedPhoto(p)));
+    const k=ed.k,back=ed.back;ed=null;dirty=false;busy=false;toast('સેવ થઈ ગયું');
+    if(k==='bill'){view={k:'bill',id,from:back?.k==='cust'?back:null};show()}else if(back){view=back;show()}else{shut();render()}
+  }catch(x){busy=false;if($('err'))$('err').textContent=fail(x)}
+}
+async function remove(c,id,q,ph=[]){if(!await ask(q,'હા, કાઢી નાખો'))return;try{await del(c,id);drop(ph);const from=view?.from;if(from){view=from;show()}else shut();toast('કાઢી નાખ્યું');render()}catch(x){toast(fail(x))}}
+
+/* ---- photo upload ---- */
+async function shrink(file){const u=URL.createObjectURL(file);try{const i=new Image();i.src=u;await i.decode();const k=Math.min(1,1400/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,i.naturalWidth*k);c.height=Math.max(1,i.naturalHeight*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,'image/jpeg',.84))}finally{URL.revokeObjectURL(u)}}
+async function upload(files){
+  if(!assets){$('up').textContent='ફોટો હમણાં ચઢી શકતો નથી. પેજ ફરી ખોલો.';return}
+  const me=ed;busy=true;let bad='';
+  for(const x of[...files].slice(0,5-me.d.photos.length)){$('up').textContent='ફોટો ચઢે છે…';try{const a=await assets.upload(await shrink(x));me.d.photos.push(a.id);me.added.push(a.id);dirty=true}catch(y){bad=y?.code==='quota_or_state'?'ફોટાની જગ્યા ભરાઈ ગઈ છે.':'એક ફોટો ન ચઢ્યો. JPG કે PNG ફોટો પસંદ કરીને ફરી પ્રયત્ન કરો.'}}
+  busy=false;if(ed===me){form();$('up').textContent=bad}
+}
+
+/* ---- bill as a picture ---- */
+const img=u=>new Promise(r=>{const i=new Image();if(u.startsWith('http'))i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
+async function paint(b,cv){
+  const im=await Promise.all(b.lines.map(l=>l.mat?img(pic(l.mat)):null)),lg=await img(LOGO),S=shop(),s=sum(b),W=1080,P=56,x=cv.getContext('2d'),F='"Anek Gujarati","Noto Sans Gujarati",sans-serif';
+  try{await Promise.all([400,600,700].map(w=>document.fonts.load(w+' 40px "Anek Gujarati"','બિલ Bill 1₹')))}catch{}
+  const font=(z,w=400)=>x.font=`${w} ${z}px ${F}`;
+  const wrap=(t,w)=>{const o=[];for(const para of String(t).split('\n')){let l='';for(const q of para.split(' ')){if(l&&x.measureText(l+' '+q).width>w){o.push(l);l=q}else l=l?l+' '+q:q}o.push(l)}return o};
+  const run=go=>{let y=0;const T=(t,X,z,w,c,mw,al='left')=>{font(z,w);x.textAlign=al;x.fillStyle=c;for(const l of wrap(t,mw)){y+=z*1.32;if(go)x.fillText(l,X,y,mw)}},rule=()=>{y+=22;if(go){x.fillStyle='#e2ccd3';x.fillRect(P,y,W-P*2,2)}y+=6};
+    const head=()=>{y=28;if(go&&lg)x.drawImage(lg,W/2-85,y,170,170);y+=172;const C=(t,z,w,c)=>T(t,W/2,z,w,c,W-P*2,'center');C(S.name||'ચામુંડા લાઇનિંગ',72,700,'#fff');if(S.owner)C(S.owner,46,600,'#f3b21b');if(S.mobile)C('મો. '+S.mobile,42,400,'#fff');if(S.address)C(S.address,40,400,'#f4d9e0');if(S.gstin)C('GSTIN: '+S.gstin,40,400,'#f4d9e0');y+=36};
+    if(go){const h=(()=>{const g=go;go=false;head();go=g;return y})();x.fillStyle='#6d1231';x.fillRect(0,0,W,h)}head();
+    y+=14;let y0=y;T('બિલ નં. '+b.no,W-P,42,700,'#2a0d17',420,'right');T('તારીખ '+dt(b.date),W-P,40,400,'#2a0d17',420,'right');if(b.delivery)T('ડિલિવરી '+dt(b.delivery),W-P,40,400,'#2a0d17',420,'right');const yr=y;
+    y=y0;T(b.cust.name,P,42,700,'#2a0d17',500);if(b.cust.mobile)T('મો. '+b.cust.mobile,P,40,400,'#2a0d17',500);const ad=[b.cust.address,b.cust.village].filter(Boolean).join(', ');if(ad)T(ad,P,40,400,'#2a0d17',500);y=Math.max(y,yr);rule();
+    b.lines.forEach((l,i)=>{const a=y+20;y=a;if(go&&im[i]){const q=im[i],m=Math.min(q.naturalWidth,q.naturalHeight)||200;x.drawImage(q,((q.naturalWidth||200)-m)/2,((q.naturalHeight||200)-m)/2,m,m,P,a+6,150,150)}
+      const X=l.mat?P+178:P;T(l.item,X,46,700,'#2a0d17',l.mat?520:690);if(l.mat)T([l.mat.name,l.mat.type,l.mat.code].filter(Boolean).join(' · '),X,40,400,'#735660',520);T(`${l.qty} ${l.unit} × ${rs(l.rate)}`,X,40,400,'#2a0d17',520);const z=y;y=a;T(rs(r2(l.qty*l.rate)),W-P,46,700,'#2a0d17',260,'right');y=Math.max(z,l.mat?a+156:0);rule()});
+    /* totals: one full-width block, every label on the left edge and every amount on the right edge */
+    y+=22;const pair=(k,v,o={})=>{const H=o.h||70;if(go){if(o.bg){x.fillStyle=o.bg;x.fillRect(P,y,W-P*2,H)}else if(o.top){x.fillStyle='#e2ccd3';x.fillRect(P,y,W-P*2,2)}
+      x.textBaseline='middle';x.fillStyle=o.c||'#2a0d17';font(o.z||44,o.w||400);x.textAlign='left';x.fillText(k,P+24,y+H/2+3,430);x.textAlign='right';font(o.z||44,o.w||600);x.fillText(v,W-P-24,y+H/2+3,470);x.textBaseline='alphabetic'}y+=H};
+    if(s.dis||s.tax){pair('સરવાળો',rs(s.sub));if(s.dis)pair('વળતર','− '+rs(s.dis));if(s.tax)pair('GST '+b.gst+'%',rs(s.tax));y+=8}
+    pair('કુલ રકમ',rs(s.total),{h:96,z:56,w:700,c:'#fff',bg:'#6d1231'});y+=6;pair('મળેલ રકમ',rs(s.paid),{h:80,z:46});
+    pair(s.due>0?'બાકી રકમ':'બાકી નથી',rs(s.due),{h:88,z:50,w:700,c:s.due>0?'#b3261e':'#1b6b3a',bg:s.due>0?'#fbe4e1':'#dff1e5'});y+=10;
+    if(b.note||S.terms){rule();if(b.note)T('નોંધ: '+b.note,P,40,400,'#2a0d17',W-P*2);if(S.terms)T(S.terms,P,40,400,'#735660',W-P*2)}
+    return y+50};
+  cv.width=W;const h=Math.ceil(run(false));cv.height=h;x.fillStyle='#fff';x.fillRect(0,0,W,h);run(true);
+}
+async function pdf(cv){
+  const j=new Uint8Array(await (await new Promise(r=>cv.toBlob(r,'image/jpeg',.92))).arrayBuffer()),k=Math.min(555/cv.width,802/cv.height),w=cv.width*k,h=cv.height*k,en=new TextEncoder(),out=[],off=[];let n=0;
+  const add=v=>{const u=typeof v==='string'?en.encode(v):v;out.push(u);n+=u.length},ob=(i,v)=>{off[i]=n;add(i+' 0 obj\n'+v)};
+  const st=`q ${w.toFixed(2)} 0 0 ${h.toFixed(2)} ${((595-w)/2).toFixed(2)} ${(822-h).toFixed(2)} cm /I Do Q`;
+  add('%PDF-1.4\n');ob(1,'<</Type/Catalog/Pages 2 0 R>>\nendobj\n');ob(2,'<</Type/Pages/Kids[3 0 R]/Count 1>>\nendobj\n');ob(3,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</I 4 0 R>>>>/Contents 5 0 R>>\nendobj\n');
+  ob(4,`<</Type/XObject/Subtype/Image/Width ${cv.width}/Height ${cv.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${j.length}>>\nstream\n`);add(j);add('\nendstream\nendobj\n');ob(5,`<</Length ${st.length}>>\nstream\n${st}\nendstream\nendobj\n`);
+  const xr=n;add('xref\n0 6\n0000000000 65535 f \n'+off.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`);return new Blob(out,{type:'application/pdf'});
+}
+/* Print: the installed computer app opens the printer window itself. Elsewhere the page may not print, so it hands over a PDF with the steps. */
+async function printBill(){
+  if(busy)return;const b=get('bills',view.id);
+  if(desk?.window?.print){busy=true;try{const c=document.createElement('canvas');await paint(b,c);$('pr').src=c.toDataURL('image/png');await $('pr').decode();await desk.window.print()}catch(x){toast('પ્રિન્ટ ન ખૂલ્યું. ફરી એક વાર પ્રિન્ટ દબાવો.')}busy=false;return}
+  let st='';try{st=await desk?.install?.state()}catch{}
+  if(st==='available'||st==='installed'){howTo(st);return}
+  if(await saveFile('pdf'))howTo('');
+}
+function howTo(st){
+  $('ask').innerHTML=`<div class="body"><h3>${st?'કમ્પ્યુટર પરથી સીધું પ્રિન્ટ':'હવે PDF માંથી પ્રિન્ટ કાઢો'}</h3>${st?`<p>${st==='installed'?'કમ્પ્યુટર એપ ખોલો અને ત્યાં "બિલ પ્રિન્ટ કરો" દબાવો.':'આ એપ કમ્પ્યુટરમાં ઇન્સ્ટોલ કરો. પછી "બિલ પ્રિન્ટ કરો" દબાવતાં જ પ્રિન્ટરની વિન્ડો ખૂલશે.'}</p><button class="go" data-a="${st==='installed'?'deskopen':'deskinst'}">${st==='installed'?'કમ્પ્યુટર એપ ખોલો':'એપ ઇન્સ્ટોલ કરો'}</button><button data-a="viapdf">PDF થી પ્રિન્ટ કાઢો</button>`:`<ol><li>ડાઉનલોડ થયેલી PDF (Bill-${e(get('bills',view.id)?.no)}) ખોલો.</li><li>મેનુ કે Share માં Print પસંદ કરો.</li><li>તમારું પ્રિન્ટર પસંદ કરીને Print દબાવો.</li></ol>`}<button data-a="no">${st?'બંધ કરો':'સમજાઈ ગયું'}</button></div>`;if(!$('ask').open)$('ask').showModal();
+}
+let canShare=false;try{canShare=!!navigator.canShare?.({files:[new File(['x'],'a.png',{type:'image/png'})]})}catch{}
+async function shareBill(kind){const b=get('bills',view.id);try{const c=document.createElement('canvas');await paint(b,c);const d=kind==='pdf'?await pdf(c):await new Promise(r=>c.toBlob(r,'image/png'));await navigator.share({files:[new File([d],`Bill-${b.no}.${kind}`,{type:d.type})]})}catch(x){if(x?.name!=='AbortError')toast('શેર ન થયું. ફરી એક વાર દબાવો.')}}
+async function saveFile(kind){
+  if(!dl)return toast('અહીં ડાઉનલોડ થતું નથી. બ્રાઉઝરમાં ખોલીને પ્રયત્ન કરો.');const b=get('bills',view.id);
+  try{const c=document.createElement('canvas');await paint(b,c);const data=kind==='pdf'?await pdf(c):await new Promise(r=>c.toBlob(r,'image/png'));await dl.save({filename:`Bill-${b.no}.${kind}`,data});toast('બિલ ડાઉનલોડ થયું');return true}
+  catch(x){if(x?.code!=='declined')toast(x?.code==='host_unavailable'?'આ એપમાં ડાઉનલોડ થતું નથી. બ્રાઉઝરમાં ખોલો.':'ડાઉનલોડ ન થયું. ફરી પ્રયત્ન કરો.')}
+}
+const text=b=>{const s=sum(b);return[shop().name||'ચામુંડા લાઇનિંગ',`બિલ નં. ${b.no} · ${dt(b.date)}`,b.cust.name,'',...b.lines.map(l=>`${l.item}${l.mat?' ('+l.mat.name+')':''}: ${l.qty} ${l.unit} × ${rs(l.rate)} = ${rs(r2(l.qty*l.rate))}`),'',`કુલ: ${rs(s.total)}`,`મળેલ: ${rs(s.paid)}`,`બાકી: ${rs(s.due)}`,b.delivery?`ડિલિવરી: ${dt(b.delivery)}`:''].join('\n').trim()};
+
+const waNo=b=>{const m=get('customers',b.custId)?.mobile||b.cust.mobile||'';return /^[6-9]\d{9}$/.test(m)?'91'+m:''};
+const wa=b=>`https://wa.me/${waNo(b)}?text=${encodeURIComponent(text(b))}`;
+
+/* ---- actions ---- */
+const A={
+  close:close_,save,yes:()=>answer(true),no:()=>answer(false),
+  shop:()=>edit('shop',{name:'',owner:'',mobile:'',address:'',gstin:'',terms:'',...shop()},'shop'),
+  newcust:()=>edit('cust',{name:'',mobile:'',village:'',address:'',note:''}),
+  newsamp:()=>edit('samp',{name:'',type:TYPES[0],code:'',colorName:'',color:'#8a2f4a',rate:'',unit:'મીટર',note:'',photos:[]}),
+  newbill:(b)=>edit('bill',{custId:b.dataset.id||'',nname:'',nmobile:'',nvillage:'',date:today(),delivery:'',lines:[line()],discount:'',gst:'',paid:'',note:''}),
+  cust:b=>{view={k:'cust',id:b.dataset.id};show()},samp:b=>{view={k:'samp',id:b.dataset.id};show()},
+  bill:b=>{view={k:'bill',id:b.dataset.id,from:view?.k==='cust'?view:null};show()},
+  editcust:()=>edit('cust',{...get('customers',view.id)},view.id),
+  editsamp:()=>{const s=get('samples',view.id);edit('samp',{...s,photos:[...(s.photos||[])],rate:s.rate||''},s.id);ed.orig=[...(s.photos||[])]},
+  editbill:()=>{const b=get('bills',view.id);edit('bill',{...JSON.parse(JSON.stringify(b)),nname:'',nmobile:'',nvillage:'',discount:b.discount||'',gst:b.gst||'',paid:b.paid||''},b.id)},
+  delcust:()=>remove('customers',view.id,`"${get('customers',view.id).name}" ને કાઢી નાખવા છે? તેમનાં જૂનાં બિલ રહેશે.`),
+  delsamp:()=>{const s=get('samples',view.id);remove('samples',s.id,`"${s.name}" સેમ્પલ કાઢી નાખવું છે? આ પાછું નહીં આવે.`,(s.photos||[]).filter(p=>!usedPhoto(p)))},
+  delbill:()=>remove('bills',view.id,`બિલ ${get('bills',view.id).no} કાઢી નાખવું છે? આ પાછું નહીં આવે.`),
+  addline:()=>{ed.d.lines.push(line());dirty=true;form();$(`l-${ed.d.lines.length-1}-item`).focus()},rmline:b=>{ed.d.lines.splice(+b.dataset.i,1);dirty=true;form()},
+  rmphoto:b=>{ed.d.photos.splice(+b.dataset.i,1);dirty=true;form()},
+  pickmat:b=>{const i=+b.dataset.i;$('pick').dataset.i=i;$('pick').innerHTML=`<div class="top row"><h2 class="grow">મટીરિયલ પસંદ કરો</h2><button data-a="pclose" aria-label="બંધ કરો">${I(IC.x)}</button></div><div class="body">${ed.d.lines[i].mat?'<button data-a="nomat">મટીરિયલ દૂર કરો</button>':''}${D.samples.length?`<div class="grid">${D.samples.map(s=>tile(s,'setmat')).join('')}</div>`:empty('હજુ કોઈ સેમ્પલ નથી. પહેલાં "સેમ્પલ" ટેબમાં ઉમેરો.')}</div>`;$('pick').showModal()},
+  pclose:()=>$('pick').close(),nomat:()=>{ed.d.lines[+$('pick').dataset.i].mat=null;dirty=true;$('pick').close();form()},
+  setmat:b=>{const s=get('samples',b.dataset.id);if(s)ed.d.lines[+$('pick').dataset.i].mat={id:s.id,name:s.name,type:s.type,code:s.code||'',color:s.color||'',photos:(s.photos||[]).slice(0,1)};dirty=true;$('pick').close();form()},
+  tint:b=>{const x=$('sw').scrollLeft;tint=b.dataset.id;render();$('sw').scrollLeft=x},
+  pay:async()=>{const b=get('bills',view.id),s=sum(b),a=num($('payamt').value);if(!(a>0)||a>s.due){$('perr').textContent=`0 થી વધુ અને ${rs(s.due)} સુધીની રકમ લખો.`;return}if(busy)return;busy=true;try{await put('bills',b.id,{...b,paid:r2(s.paid+a)});toast('રકમ જમા થઈ')}catch(x){toast(fail(x))}busy=false;if(view)show()},
+  share:()=>shareBill('png'),sharepdf:()=>shareBill('pdf'),logout:async()=>{if(await ask('સાઇન આઉટ કરવું છે?','હા'))signOut()},
+  print:printBill,viapdf:async()=>{answer(false);if(await saveFile('pdf'))howTo('')},deskinst:()=>desk.install.request().then(x=>{if(x==='installed')answer(false);else if(x!=='cancelled')toast('ઇન્સ્ટોલ ન થયું.')}).catch(()=>toast('ઇન્સ્ટોલ ન થયું.')),deskopen:()=>desk.install.open?.().catch(()=>toast('એપ ન ખૂલી.')),
+  pdf:()=>saveFile('pdf'),png:()=>saveFile('png'),
+  copy:async()=>{try{await navigator.clipboard.writeText(text(get('bills',view.id)));toast('કોપી થયું. હવે WhatsApp માં પેસ્ટ કરો.')}catch{toast('કોપી ન થયું.')}}
+};
+document.addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.tab){tab=d.tab;scrollTo(0,0);render()}else if(d.chip){d.chip==='b'?bfil=d.v:d.chip==='p'?per=d.v:sfil=d.v;render()}else if(d.a)A[d.a](b)});
+document.addEventListener('input',v=>{const t=v.target;if(t.classList.contains('q'))return render();if(!ed||!t.dataset.f)return;dirty=true;(t.dataset.l!==undefined?ed.d.lines[+t.dataset.l]:ed.d)[t.dataset.f]=t.value;if(t.id==='f-custId')form();else if(ed.k==='bill')totals()});
+document.addEventListener('change',v=>{if(v.target.id==='file'&&v.target.files.length)upload(v.target.files)});
+$('sheet').addEventListener('cancel',v=>{if(v.target===$('sheet')){v.preventDefault();close_()}});
+$('ask').addEventListener('cancel',v=>{v.preventDefault();answer(false)});
+/* keep an unsaved form when the page updates itself */
+let kept=null;const restore=()=>{if(kept?.tab)tab=kept.tab;if(kept?.ed&&!ed){ed=kept.ed;dirty=true;form()}kept=null};
+try{window.claude?.hot?.snapshot?.(()=>({tab,ed:dirty?ed:null}))}catch{}
+render();
+if(window.claude?.hot?.ready)window.claude.hot.ready(d=>{kept=d;start()});else{kept=window.claude?.hot?.data;start()}
+}
+</script></body></html>
