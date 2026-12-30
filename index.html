@@ -5,7 +5,7 @@
 <script src="cloud.js"></script>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Anek+Gujarati:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Gujarati:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:only light;--navy:linear-gradient(135deg,#0b1730,#17305a 55%,#0b1730);--bg:#f4f5f9;--sur:#fff;--ink:#0f1a2e;--soft:#5a6478;--line:#e0e4ee;--card:#f4f5f9;--wine:#0d1b34;--act:#0d1b34;--on:#fff;--gold:#d2a33c;--sh:0 1px 4px #0d1b3426,0 0 0 1px #d8deea;--due:#b3261e;--ok:#1b6b3a}
 *{box-sizing:border-box;min-width:0}
@@ -70,7 +70,8 @@ label{display:grid;gap:4px;font-weight:500;align-content:start}label input,label
 .photos{display:flex;gap:10px;flex-wrap:wrap}.photos figure{margin:0;width:104px}.photos img{width:104px;height:104px;object-fit:cover;border-radius:10px;display:block}.photos button{width:100%;font-size:14px;padding:4px}
 .tot p{display:flex;justify-content:space-between;gap:12px}.tot .big{font-size:22px;font-weight:700}
 .err{color:var(--due);font-weight:600}.big1{width:100%;max-height:60vh;object-fit:contain;border-radius:12px;background:var(--card)}
-canvas{width:100%;height:auto;display:block;border-radius:12px;box-shadow:var(--sh)}.box{background:var(--sur);border-radius:14px;box-shadow:var(--sh);padding:14px;display:grid;gap:8px}.add{border:1.5px dashed var(--act);background:none;color:var(--act)}
+canvas{width:100%;height:auto;display:block;border-radius:22px;border:1px solid #c8a45d66;box-shadow:0 20px 45px -18px #0b132b38,0 6px 16px -6px #0b132b14}.top h2 small{display:block;font-size:13px;letter-spacing:.04em;color:var(--gold);font-weight:600;line-height:1.2}
+.payc{background:var(--sur);border:1px solid #c8a45d66;border-radius:22px;box-shadow:0 8px 24px -10px #0b132b26;padding:18px;display:grid;gap:12px}.payc .err:empty{display:none}.payl{display:flex;justify-content:space-between;gap:10px;align-items:center;font-weight:700}.payl label{display:block;font-weight:700}.hint{font-size:14px;font-weight:600;color:#9f1239;background:#fff1f2;border-radius:6px;padding:2px 9px}.hint.paid{color:#065f46;background:#ecfdf5}.payc .seg button{background:#f8fafc;border-color:#dbe2ec;border-radius:10px}.payc .seg .full{background:#c8a45d22;border-color:#c8a45d99}.inr{position:relative}.inr span{position:absolute;left:16px;top:0;line-height:52px;font-size:20px;font-weight:700;color:#a0772a}.inr input{padding-left:40px;min-height:52px;font-size:18px;font-weight:700;border-radius:14px}.inr input::placeholder{font-weight:500;font-size:16px;color:#6b7890}.payc .go{display:flex;gap:8px;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:linear-gradient(135deg,#0b132b,#14213d);border-bottom:2px solid #c8a45d}.hist{border-top:1px dashed #d3dbe6;padding-top:12px;display:grid;gap:6px}.hist p+p{display:flex;justify-content:space-between;gap:10px;background:#f8fafc;border-left:3px solid #065f46;border-radius:8px;padding:7px 10px;font-size:15px}.hist b{color:#065f46}.box{background:var(--sur);border-radius:14px;box-shadow:var(--sh);padding:14px;display:grid;gap:8px}.add{border:1.5px dashed var(--act);background:none;color:var(--act)}
 #toast{position:fixed;inset:auto 16px 96px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;border:0}
 input[type=file]{padding:11px}
 .sh{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;display:block;background:var(--card)}.pickf{position:relative;display:flex;gap:8px;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:10px;background:var(--card);font-weight:600;cursor:pointer;overflow:hidden}.pickf input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.pickf.add{background:none;min-height:56px}.pickf:focus-within{outline:3px solid var(--gold)}
@@ -217,20 +218,23 @@ function dash(){
   <p class="soft full" style="text-align:center">કુલ ${D.customers.length} ગ્રાહકો અને ${D.samples.length} સેમ્પલ યાદીમાં છે.</p>`;
 }
 const ini=n=>{try{return[...new Intl.Segmenter('gu').segment(String(n).trim())][0]?.segment||''}catch{return String(n).trim()[0]||''}};
+const when=t=>{const d=new Date(t);return isNaN(d)?'':d.toLocaleDateString('en-GB')+', '+d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})};
 const jobs=id=>D.work.filter(w=>w.siteId===id),wage=a=>r2(a.reduce((t,w)=>t+(+w.amt||0),0)),WU=['દિવસ','ફૂટ','નંગ','મીટર','કલાક','ઉચ્ચક'],worked=w=>w.unit==='ઉચ્ચક'?'ઉચ્ચક':`${w.qty} ${w.unit} × ${rs(w.rate)}`;
 const owed=id=>D.bills.filter(b=>b.custId===id).reduce((t,b)=>t+Math.max(0,sum(b).due),0);
 const tile=(s,a)=>`<button class="tile" data-a="${a}" data-id="${e(s.id)}"><img alt="" loading="lazy" src="${e(pic(s))}"><div><b>${e(s.name)}</b><span class="soft">${e([s.type,s.code].filter(Boolean).join(' · '))}</span><br>${s.rate?rs(s.rate)+' / '+e(s.unit||'મીટર'):''}</div></button>`;
 
 /* ---- sheets ---- */
-const I=p=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`,IC={share:'M12 15V3M8 7l4-4 4 4M5 12v8h14v-8',home:'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6',ppl:'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6M17 11a3.500 3.500 0 0 0 0-7M18 15c3 .5 4 3 4 6',coin:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9 8h6M9 11h6M13 17l-4-4h2c3 0 3-5 0-5',chart:'M4 4v16h16M9 16v-4M13 16V8M17 16v-6',truck:'M2 6h12v11H2zM14 10h4l4 4v3h-8M7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',print:'M7 9V3h10v6M7 18H4V9h16v9h-3M7 14h10v7H7z',x:'M6 6l12 12M18 6L6 18',plus:'M12 5v14M5 12h14',down:'M12 4v11M7 11l5 5 5-5M5 20h14',edit:'M4 20l1-5L16 4l4 4L9 19z',bin:'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13',copy:'M9 9h11v11H9zM5 15H4V4h11v1',bill:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',sofa:'M5 11V7q0-2 2-2h10q2 0 2 2v4M3 11q3 0 3 4h12q0-4 3-4v8H3z',mat:'M4 4h16v16H4zM4 12h16M12 4v16'};
+const I=p=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`,IC={share:'M12 15V3M8 7l4-4 4 4M5 12v8h14v-8',ok:'M21 11v1a9 9 0 1 1-5-8M21 5l-9 9-3-3',home:'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6',ppl:'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6M17 11a3.500 3.500 0 0 0 0-7M18 15c3 .5 4 3 4 6',coin:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9 8h6M9 11h6M13 17l-4-4h2c3 0 3-5 0-5',chart:'M4 4v16h16M9 16v-4M13 16V8M17 16v-6',truck:'M2 6h12v11H2zM14 10h4l4 4v3h-8M7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',print:'M7 9V3h10v6M7 18H4V9h16v9h-3M7 14h10v7H7z',x:'M6 6l12 12M18 6L6 18',plus:'M12 5v14M5 12h14',down:'M12 4v11M7 11l5 5 5-5M5 20h14',edit:'M4 20l1-5L16 4l4 4L9 19z',bin:'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13',copy:'M9 9h11v11H9zM5 15H4V4h11v1',bill:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',sofa:'M5 11V7q0-2 2-2h10q2 0 2 2v4M3 11q3 0 3 4h12q0-4 3-4v8H3z',mat:'M4 4h16v16H4zM4 12h16M12 4v16'};
 const JAY='<p class="jay"><span>જય નાગનેશ્વરી માઁ</span><span>જય ગિરનારી</span></p>';
-const top_=t=>`<div class="top">${JAY}<div class="row"><h2 class="grow">${e(t)}</h2><button data-a="close" aria-label="બંધ કરો">${I(IC.x)}</button></div></div>`;
+const top_=(t,sub)=>`<div class="top">${JAY}<div class="row"><h2 class="grow">${sub?`<small>${e(sub)}</small>`:''}${e(t)}</h2><button data-a="close" aria-label="બંધ કરો">${I(IC.x)}</button></div></div>`;
 const open_=h=>{const s=$('sheet'),y=s.scrollTop;s.innerHTML=h;if(!s.open){s.showModal();s.scrollTop=0}else s.scrollTop=y};
 function show(){
   const{k,id}=view;
   if(k==='bill'){const b=get('bills',id);if(!b)return shut();const s=sum(b);
-    open_(top_('બિલ '+b.no)+`<div class="body"><canvas id="cv" role="img" aria-label="${e(b.cust.name)}, કુલ ${rs(s.total)}, બાકી ${rs(s.due)}"></canvas>
-    ${s.due>0?`<div class="line"><label>મળેલ રકમ ઉમેરો (બાકી ${rs(s.due)})<input id="payamt" inputmode="decimal" autocomplete="off"></label><p class="err" id="perr" role="alert"></p><button class="go" data-a="pay" style="background:var(--act)">રકમ જમા કરો</button></div>`:''}
+    open_(top_('બિલ '+b.no,'Official Invoice')+`<div class="body"><canvas id="cv" role="img" aria-label="${e(b.cust.name)}, કુલ ${rs(s.total)}, બાકી ${rs(s.due)}"></canvas>
+    <section class="payc">${s.due>0?`<div class="payl"><label for="payamt">મળેલ રકમ ઉમેરો</label><span class="hint">બાકી ${rs(s.due)}</span></div><div class="seg">${[5000,10000].filter(a=>a<s.due).map(a=>`<button data-a="amt" data-v="${a}">${rs(a)}</button>`).join('')}<button class="full" data-a="amt" data-v="${s.due}">પૂરી રકમ</button></div>
+      <div class="inr"><span aria-hidden="true">₹</span><input id="payamt" inputmode="decimal" autocomplete="off" placeholder="રકમ દાખલ કરો"></div><p class="err" id="perr" role="alert"></p><button class="go" data-a="pay">${I(IC.ok)}રકમ જમા કરો</button>`:`<div class="payl"><b>બિલ પૂર્ણ ચૂકતે થયેલ છે</b><span class="hint paid">ચૂકતે</span></div>`}
+      ${b.pays?.length?`<div class="hist"><p class="soft">જમા થયેલ રકમની વિગત</p>${[...b.pays].reverse().map(p=>`<p><span>${p.fix?'સુધારો':'મળેલ'} · ${e(when(p.at))}</span><b>${p.a<0?'− ':'+ '}${rs(Math.abs(p.a))}</b></p>`).join('')}</div>`:''}</section>
     <a class="wa" id="wa" target="_blank" rel="noopener" href="${e(wa(b))}">WhatsApp પર બિલ મોકલો</a><p class="soft">${waNo(b)?e(b.cust.name)+' ની ચેટ બિલના લખાણ સાથે ખૂલશે.':'WhatsApp માં કોને મોકલવું તે પસંદ કરો.'} </p>${canShare?`<div class="foot"><button data-a="share">${I(IC.share)}બિલનો ફોટો શેર કરો</button><button data-a="sharepdf">${I(IC.share)}PDF શેર કરો</button></div>`:""}
     <div class="foot"><button class="go" data-a="print" style="min-height:52px">${I(IC.print)}બિલ પ્રિન્ટ કરો</button></div>
     <div class="foot"><button data-a="pdf">${I(IC.down)}PDF ડાઉનલોડ</button><button data-a="png">${I(IC.down)}ફોટો ડાઉનલોડ</button><button data-a="copy">${I(IC.copy)}લખાણ કોપી કરો</button></div>
@@ -326,7 +330,7 @@ async function save(){
     if(!er)er=isNaN(s.dis)||s.dis>s.sub?'વળતર સરવાળાથી વધુ ન હોઈ શકે.':d.gstOn&&!(num(d.gst)>0&&num(d.gst)<=100)?'GST કેટલા ટકા તે લખો, અથવા No GST પસંદ કરો.':isNaN(s.adv)||isNaN(s.got)?'જમા અને મળેલ રકમ આંકડામાં લખો.':s.paid>s.total?'જમા અને મળેલ રકમ મળીને ટોટલથી વધુ ન હોઈ શકે.':'';
     if(!er){let cid=d.custId,cu=get('customers',cid)||d.cust;
       if(cid==='+'){cid=uid();cu={name:d.nname.trim(),mobile:mob(d.nmobile),village:d.nvillage.trim(),address:'',note:''};nc=[cid,cu]}
-      o={no:ed.id?d.no:nextNo(),custId:cid,cust:{name:cu.name,mobile:cu.mobile||'',village:cu.village||'',address:cu.address||''},date:d.date,delivery:d.delivery,lines:d.lines.map(l=>{const k=catOf(l),x={...l,desc:l.desc.trim(),fabric:l.mat?'':l.fabric.trim(),foam:k[2]?l.foam.trim():'',frame:k[4]?l.frame:'',qty:num(l.qty),rate:num(l.rate)};x.item=nameOf(x);return x}),discount:s.dis,gst:d.gstOn?num(d.gst):0,adv:s.adv,paid:s.got,note:d.note.trim()}}}
+      o={no:ed.id?d.no:nextNo(),custId:cid,cust:{name:cu.name,mobile:cu.mobile||'',village:cu.village||'',address:cu.address||''},date:d.date,delivery:d.delivery,lines:d.lines.map(l=>{const k=catOf(l),x={...l,desc:l.desc.trim(),fabric:l.mat?'':l.fabric.trim(),foam:k[2]?l.foam.trim():'',frame:k[4]?l.frame:'',qty:num(l.qty),rate:num(l.rate)};x.item=nameOf(x);return x}),discount:s.dis,gst:d.gstOn?num(d.gst):0,adv:s.adv,paid:s.got,note:d.note.trim(),pays:(()=>{const old=ed.id?get('bills',ed.id):null,p=old?.pays||[],df=r2(s.got-(old?num(old.paid):0));return df?[...p,{a:df,at:new Date().toISOString(),...(old?{fix:1}:{})}]:p})()}}}
   if(er){$('err').textContent=er;return}
   busy=true;$('err').textContent='સેવ થાય છે…';
   try{
@@ -351,26 +355,41 @@ async function upload(files,at_){
 
 /* ---- bill as a picture ---- */
 const img=u=>new Promise(r=>{const i=new Image();if(u.startsWith('http'))i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
+const stat=s=>s.due<=0?['ચૂકતે','#065f46','#ecfdf5','#a7f3d0']:s.paid>0?['અર્ધ ચૂકતે','#92400e','#fffbeb','#fde68a']:['બાકી','#9f1239','#fff1f2','#fecdd3'];
 async function paint(b,cv){
-  const im=await Promise.all(b.lines.map(l=>l.mat?img(pic(l.mat)):null)),lg=await img(LOGO),S=shop(),s=sum(b),W=1080,P=56,x=cv.getContext('2d'),F='"Anek Gujarati","Noto Sans Gujarati",sans-serif';
-  try{await Promise.all([400,600,700].map(w=>document.fonts.load(w+' 40px "Anek Gujarati"','બિલ Bill 1₹')))}catch{}
-  const font=(z,w=400)=>x.font=`${w} ${z}px ${F}`;
+  const im=await Promise.all(b.lines.map(l=>l.mat?img(pic(l.mat)):null)),lg=await img(LOGO),S=shop(),s=sum(b),W=1080,P=50,R=W-P,x=cv.getContext('2d'),INK='#0b132b',GREY='#55637a',GOLD='#d4af37';
+  try{await Promise.all([500,600,700].flatMap(w=>[document.fonts.load(w+' 40px "Plus Jakarta Sans"','Bill 1'),document.fonts.load(w+' 40px "Noto Sans Gujarati"','બિલ ₹')]))}catch{}
+  const font=(z,w=500)=>x.font=`${w} ${z}px "Plus Jakarta Sans","Noto Sans Gujarati","Anek Gujarati",sans-serif`;
   const wrap=(t,w)=>{const o=[];for(const para of String(t).split('\n')){let l='';for(const q of para.split(' ')){if(l&&x.measureText(l+' '+q).width>w){o.push(l);l=q}else l=l?l+' '+q:q}o.push(l)}return o};
-  const run=go=>{let y=0;const T=(t,X,z,w,c,mw,al='left')=>{font(z,w);x.textAlign=al;x.fillStyle=c;for(const l of wrap(t,mw)){y+=z*1.32;if(go)x.fillText(l,X,y,mw)}},rule=()=>{y+=22;if(go){x.fillStyle='#d8deea';x.fillRect(P,y,W-P*2,2)}y+=6};
-    const head=()=>{y=14;T('જય નાગનેશ્વરી માઁ',P,42,700,'#f5a83a',392);y=14;T('જય ગિરનારી',W-P,42,700,'#f5a83a',392,'right');y=28;if(go&&lg)x.drawImage(lg,W/2-85,y,170,170);y+=172;const C=(t,z,w,c)=>T(t,W/2,z,w,c,W-P*2,'center');C(S.name||'શ્રી ચામુંડા લાઇનિંગ વર્ક્સ',72,700,'#fff');if(S.owner)C(S.owner,46,600,'#d2a33c');if(S.mobile)C('મો. '+S.mobile,42,400,'#fff');if(S.address)C(S.address,40,400,'#d3dbea');if(S.gstin)C('GSTIN: '+S.gstin,40,400,'#d3dbea');y+=36};
-    if(go){const h=(()=>{const g=go;go=false;head();go=g;return y})();x.fillStyle='#0d1b34';x.fillRect(0,0,W,h)}head();
-    y+=14;let y0=y;T('બિલ નં. '+b.no,W-P,42,700,'#0f1a2e',420,'right');T('તારીખ '+dt(b.date),W-P,40,400,'#0f1a2e',420,'right');if(b.delivery)T('ડિલિવરી '+dt(b.delivery),W-P,40,400,'#0f1a2e',420,'right');const yr=y;
-    y=y0;T(b.cust.name,P,42,700,'#0f1a2e',500);if(b.cust.mobile)T('મો. '+b.cust.mobile,P,40,400,'#0f1a2e',500);const ad=[b.cust.address,b.cust.village].filter(Boolean).join(', ');if(ad)T(ad,P,40,400,'#0f1a2e',500);y=Math.max(y,yr);rule();
-    b.lines.forEach((l,i)=>{const a=y+20;y=a;if(go&&im[i]){const q=im[i],m=Math.min(q.naturalWidth,q.naturalHeight)||200;x.drawImage(q,((q.naturalWidth||200)-m)/2,((q.naturalHeight||200)-m)/2,m,m,P,a+6,150,150)}
-      const X=l.mat?P+178:P;T(l.item,X,46,700,'#0f1a2e',l.mat?520:690);for(const t of specs(l))T(t,X,40,400,'#5a6478',l.mat?520:690);T(`${l.qty} ${l.unit} × ${rs(l.rate)}`,X,40,400,'#0f1a2e',520);const z=y;y=a;T(rs(r2(l.qty*l.rate)),W-P,46,700,'#0f1a2e',260,'right');y=Math.max(z,l.mat?a+156:0);rule()});
-    /* totals: one full-width block, every label on the left edge and every amount on the right edge */
-    y+=22;const pair=(k,v,o={})=>{const H=o.h||70;if(go){if(o.bg){x.fillStyle=o.bg;x.fillRect(P,y,W-P*2,H)}else if(o.top){x.fillStyle='#d8deea';x.fillRect(P,y,W-P*2,2)}
-      x.textBaseline='middle';x.fillStyle=o.c||'#0f1a2e';font(o.z||44,o.w||400);x.textAlign='left';x.fillText(k,P+24,y+H/2+3,430);x.textAlign='right';font(o.z||44,o.w||600);x.fillText(v,W-P-24,y+H/2+3,470);x.textBaseline='alphabetic'}y+=H};
-    if(s.dis||s.tax){pair('સરવાળો',rs(s.sub));if(s.dis)pair('વળતર','− '+rs(s.dis));if(s.tax)pair('GST '+b.gst+'%',rs(s.tax));y+=8}
-    pair('કુલ રકમ',rs(s.total),{h:96,z:56,w:700,c:'#fff',bg:'#0d1b34'});y+=6;if(s.adv)pair('જમા',rs(s.adv),{h:76,z:46});if(s.got||!s.adv)pair('મળેલ રકમ',rs(s.got),{h:76,z:46});
-    pair(s.due>0?'બાકી રકમ':'બાકી નથી',rs(s.due),{h:88,z:50,w:700,c:s.due>0?'#b3261e':'#1b6b3a',bg:s.due>0?'#fbe4e1':'#dff1e5'});y+=10;
-    if(b.note||S.terms){rule();if(b.note)T('નોંધ: '+b.note,P,40,400,'#0f1a2e',W-P*2);if(S.terms)T(S.terms,P,40,400,'#5a6478',W-P*2)}
-    return y+50};
+  const box=(X,Y,w,h,q)=>{x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,q):x.rect(X,Y,w,h)};
+  const grad=(x0,y0,x1,y1,c)=>{const g=x.createLinearGradient(x0,y0,x1,y1);c.forEach((k,i)=>g.addColorStop(i/(c.length-1),k));return g};
+  const run=go=>{let y=0;
+    const T=(t,X,z,w,c,mw,al='left')=>{font(z,w);x.textAlign=al;x.fillStyle=c;for(const l of wrap(t,mw)){y+=z*1.36;if(go)x.fillText(l,X,y-z*.12,mw)}};
+    /* a rounded label; returns its height. al='right' hangs it from X to the left */
+    const chip=(t,X,z,w,c,bg,bd,al,dot)=>{font(z,w);const pw=x.measureText(t).width+(dot?78:48),h=z*1.75,L=al==='right'?X-pw:X;if(go){box(L,y,pw,h,bd?h/2:14);x.fillStyle=bg;x.fill();if(bd){x.strokeStyle=bd;x.lineWidth=2.5;x.stroke()}x.fillStyle=c;if(dot){x.beginPath();x.arc(L+32,y+h/2,8,0,7);x.fill()}x.textAlign='left';x.textBaseline='middle';x.fillText(t,L+(dot?54:24),y+h/2+2);x.textBaseline='alphabetic'}y+=h};
+    const head=()=>{y=34;T('જય નાગનેશ્વરી માઁ',P+16,38,700,'#f5a83a',370);y=34;T('જય ગિરનારી',R-16,38,700,'#f5a83a',370,'right');y=44;
+      if(go&&lg){x.save();x.shadowColor='#0009';x.shadowBlur=34;x.shadowOffsetY=14;x.drawImage(lg,W/2-108,y,216,216);x.restore()}y+=232;
+      const C=(t,z,w,c)=>T(t,W/2,z,w,c,W-P*2-40,'center');C(S.name||'શ્રી ચામુંડા લાઇનિંગ વર્ક્સ',64,700,'#fff');if(String(S.owner||'').trim())C(S.owner.trim(),42,600,GOLD);
+      y+=26;if(go){x.fillStyle=grad(W/2-90,0,W/2+90,0,['#c8a45d00','#c8a45d','#c8a45d00']);x.fillRect(W/2-90,y,180,4)}y+=14;
+      if(S.mobile)C('મો. '+S.mobile,40,500,'#e2e8f0');if(S.address)C(S.address,37,500,'#cbd5e1');if(S.gstin)C('GSTIN: '+S.gstin,37,500,'#cbd5e1');y+=52};
+    if(go){const h=(()=>{go=false;head();go=true;return y})();x.fillStyle=grad(0,0,W*.35,h,['#0b132b','#14213d','#18294a']);x.fillRect(0,0,W,h);const g=x.createRadialGradient(W/2,40,0,W/2,40,340);g.addColorStop(0,'#d4af3738');g.addColorStop(1,'#d4af3700');x.fillStyle=g;x.fillRect(0,0,W,Math.min(h,400));box(20,20,W-40,h-40,36);x.strokeStyle='#c8a45d55';x.lineWidth=2.5;x.stroke()}
+    head();if(go){x.fillStyle=grad(0,0,W,0,['#9a7836','#d4af37','#e8d5a3','#d4af37','#9a7836']);x.fillRect(0,y,W,8)}y+=8+34;
+    /* customer on the left, bill number, dates and status on the right */
+    const y0=y;chip('બિલ નં. '+b.no,R,40,700,INK,'#f8fafc','#dbe2ec','right');y+=6;T('તારીખ: '+dt(b.date),R,37,500,GREY,470,'right');if(b.delivery)T('ડિલિવરી: '+dt(b.delivery),R,37,500,GREY,470,'right');y+=16;const st=stat(s);chip(st[0],R,36,700,st[1],st[2],st[3],'right',true);const yr=y;
+    y=y0;T('ગ્રાહકની વિગત',P,33,700,'#a0772a',500);y+=4;T(b.cust.name,P,47,700,INK,510);if(b.cust.mobile)T('મો. '+b.cust.mobile,P,38,500,GREY,510);const ad=[b.cust.address,b.cust.village].filter(Boolean).join(', ');if(ad)T(ad,P,38,500,GREY,510);
+    y=Math.max(y,yr)+32;const rule=(c,dash)=>{if(go){x.strokeStyle=c;x.lineWidth=2.5;x.setLineDash(dash||[]);x.beginPath();x.moveTo(P,y);x.lineTo(R,y);x.stroke();x.setLineDash([])}};rule('#e2e8f0');
+    y+=22;const yh=y;T('વિગત',P,33,700,'#75839a',300);y=yh;T('રકમ',R,33,700,'#75839a',300,'right');y+=18;rule('#d3dbe6',[12,9]);
+    b.lines.forEach((l,i)=>{const a=y+30;let X=P;if(l.mat){X=P+166;if(go&&im[i]){const q=im[i],m=Math.min(q.naturalWidth,q.naturalHeight)||200;x.save();box(P,a+4,140,140,20);x.clip();x.drawImage(q,((q.naturalWidth||200)-m)/2,((q.naturalHeight||200)-m)/2,m,m,P,a+4,140,140);x.restore()}}
+      y=a-8;T(l.item,X,45,700,INK,R-X-250);for(const t of specs(l))T(t,X,37,500,GREY,R-X-250);y+=14;chip(`${l.qty} ${l.unit} × ${rs(l.rate)}`,X,36,600,'#14213d','#eef2f7');const z=y;y=a-8;T(rs(r2(l.qty*l.rate)),R,47,700,INK,240,'right');y=Math.max(z,l.mat?a+148:0)+30;if(i<b.lines.length-1)rule('#e9eef4')});
+    /* totals */
+    const rows=[];if(s.dis||s.tax){rows.push(['સરવાળો',rs(s.sub)]);if(s.dis)rows.push(['વળતર','− '+rs(s.dis)]);if(s.tax)rows.push(['GST '+b.gst+'%',rs(s.tax)])}rows.push(['કુલ રકમ',rs(s.total),1]);if(s.adv)rows.push(['જમા',rs(s.adv)]);if(s.got||!s.adv)rows.push(['મળેલ રકમ',rs(s.got)]);rows.push([s.due>0?'બાકી રકમ':'બાકી નથી',rs(s.due),2]);
+    const H=k=>k===1?122:k===2?108:92,all=rows.reduce((t,q)=>t+H(q[2]),0),w=R-P;
+    if(go){x.save();box(P,y,w,all,32);x.clip();x.fillStyle='#fff';x.fillRect(P,y,w,all);let Y=y;x.textBaseline='middle';
+      for(const[k,v,m]of rows){const h=H(m);if(m===1){x.fillStyle=grad(P,Y,R,Y+h,['#0b132b','#14213d']);x.fillRect(P,Y,w,h);x.fillStyle=GOLD;x.fillRect(P,Y,12,h)}else if(m===2){x.fillStyle=s.due>0?'#fff1f2':'#ecfdf5';x.fillRect(P,Y,w,h)}else{x.fillStyle='#e2e8f0';x.fillRect(P,Y+h-2,w,2)}
+        const c=m===2?(s.due>0?'#9f1239':'#065f46'):0;x.textAlign='left';font(m?44:40,m?700:600);x.fillStyle=m===1?'#fff':c||GREY;x.fillText(k,P+40,Y+h/2+3,420);x.textAlign='right';font(m===1?58:m===2?52:42,700);x.fillStyle=m===1?'#e8d5a3':c||INK;x.fillText(v,R-36,Y+h/2+3,500);Y+=h}
+      x.textBaseline='alphabetic';x.restore();box(P,y,w,all,32);x.strokeStyle='#dbe2ec';x.lineWidth=2.5;x.stroke()}
+    y+=all;if(b.note||S.terms){y+=18;if(b.note)T('નોંધ: '+b.note,P,38,500,INK,w);if(S.terms)T(S.terms,P,36,500,GREY,w)}
+    y+=22;T('આભાર! ફરી પધારજો',W/2,35,600,'#75839a',w,'center');return y+40};
   cv.width=W;const h=Math.ceil(run(false));cv.height=h;x.fillStyle='#fff';x.fillRect(0,0,W,h);run(true);
 }
 async function pdf(cv){
@@ -432,7 +451,8 @@ const A={
   delwork:async()=>{const m=ed;if(busy||!await ask(`${m.d.person} નું આ કામ કાઢી નાખવું છે? આ પાછું નહીં આવે.`,'હા, કાઢી નાખો'))return;try{await del('work',m.id);ed=null;dirty=false;view=m.back;toast('કાઢી નાખ્યું');view?show():shut();render()}catch(x){toast(fail(x))}},
   delsite:async()=>{const x=get('sites',view.id),w=jobs(x.id);if(busy||!await ask(w.length?`"${x.name}" અને તેનાં ${w.length} કામની વિગત (મજૂરી ${rs(wage(w))}) કાઢી નાખવી છે? આ પાછું નહીં આવે.`:`"${x.name}" કાઢી નાખવી છે?`,'હા, કાઢી નાખો'))return;busy=true;try{for(const k of w)await del('work',k.id);await del('sites',x.id);shut();toast('કાઢી નાખ્યું')}catch(y){toast(fail(y))}busy=false;render()},
   slide:b=>go(+b.dataset.i),slides:()=>{const x=slides();edit('slides',{photos:[...x.photos],sec:String(x.sec)},'slides');if(ed)ed.orig=[...x.photos]},
-  pay:async()=>{const b=get('bills',view.id),s=sum(b),a=num($('payamt').value);if(!(a>0)||a>s.due){$('perr').textContent=`0 થી વધુ અને ${rs(s.due)} સુધીની રકમ લખો.`;return}if(busy)return;busy=true;try{await put('bills',b.id,{...b,paid:r2(s.got+a)});toast('રકમ જમા થઈ')}catch(x){toast(fail(x))}busy=false;if(view)show()},
+  amt:b=>{$('payamt').value=b.dataset.v;$('perr').textContent='';$('payamt').focus()},
+  pay:async()=>{const b=get('bills',view.id),s=sum(b),a=num($('payamt').value);if(!(a>0)||a>s.due){$('perr').textContent=`0 થી વધુ અને ${rs(s.due)} સુધીની રકમ લખો.`;return}if(busy)return;busy=true;try{await put('bills',b.id,{...b,paid:r2(s.got+a),pays:[...(b.pays||[]),{a,at:new Date().toISOString()}]});toast(a===s.due?rs(a)+' જમા, બિલ પૂર્ણ ચૂકતે':rs(a)+' જમા થયા')}catch(x){toast(fail(x))}busy=false;if(view)show()},
   share:()=>shareBill('png'),sharepdf:()=>shareBill('pdf'),logout:async()=>{if(await ask('સાઇન આઉટ કરવું છે?','હા'))signOut()},
   print:printBill,viapdf:async()=>{answer(false);if(await saveFile('pdf'))howTo('')},deskinst:()=>desk.install.request().then(x=>{if(x==='installed')answer(false);else if(x!=='cancelled')toast('ઇન્સ્ટોલ ન થયું.')}).catch(()=>toast('ઇન્સ્ટોલ ન થયું.')),deskopen:()=>desk.install.open?.().catch(()=>toast('એપ ન ખૂલી.')),
   pdf:()=>saveFile('pdf'),png:()=>saveFile('png'),
