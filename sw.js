@@ -1,5 +1,5 @@
 /* Always takes the newest page from the network; the saved copy is only for when there is no internet. */
-const C = 'chamunda-v3', SHELL = ['./', 'cloud.js', 'icon-192.png'];
+const C = 'chamunda-v4', SHELL = ['./', 'cloud.js', 'naag-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('chamunda-') && x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
